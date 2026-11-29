@@ -149,9 +149,28 @@ thread'i, blok boyutu 16x16.
 | 4 | `k_konvolusyon` (reflect-101 kenar), 3x3 ortalama çekirdeği |
 | 5 | `k_medyan5` (25 değer yerel dizide, eklemeli sıralama) |
 
-**Doğrulama:** Kernel'ler Numba'nın CUDA simülatöründe küçük bir görüntü üzerinde test edildi. Beş
-maddede de GPU sonucu kendi CPU fonksiyonlarımla birebir aynı. OpenCV ile en büyük fark CLAHE'de 1,
-diğerlerinde 0.
+**Sonuçlar (Google Colab, NVIDIA Tesla T4, 1024x768):**
 
-**Çalıştırma:** Defter Colab'da açılır, *Çalışma zamanı → T4 GPU* seçilir ve tüm hücreler çalıştırılır.
-İlk hücre repoyu klonlar. Son hücre CPU, OpenCV ve GPU sürelerini tablo halinde yazdırır.
+| Madde | Kendi CPU kodum | OpenCV (CPU) | Kendi CUDA kernel'im | CPU / GPU | Fark (kendi CPU) | Fark (OpenCV) |
+|---|---|---|---|---|---|---|
+| 1 Kontrast germe | 3.76 ms | 0.21 ms | 0.784 ms | 4.8x | 0 | 0 |
+| 2 Histogram eşitleme | 5.17 ms | 0.81 ms | 0.986 ms | 5.2x | 0 | 0 |
+| 3 CLAHE | 40.04 ms | 4.52 ms | 1.621 ms | 24.7x | 1 | 1 |
+| 4 Ortalama 3x3 | 6.99 ms | 0.26 ms | 0.496 ms | 14.1x | 0 | 0 |
+| 5 Medyan 5x5 | 309.53 ms | 1.58 ms | 4.032 ms | 76.8x | 0 | 0 |
+
+- **GPU sonuçları doğru:** dört maddede kendi CPU kodumla ve OpenCV ile birebir aynı. CLAHE'de
+  interpolasyondaki float yuvarlaması yüzünden en fazla 1 fark var.
+- **Kendi CPU koduma göre büyük hızlanma:** Medyan 77 kat, CLAHE 25 kat. Medyan filtrede her piksel
+  25 değeri sıralıyor; bu iş tamamen piksel bazında bağımsız olduğu için GPU'nun binlerce
+  çekirdeğine çok uygun.
+- **OpenCV'nin CPU sürümü küçük işlemlerde hâlâ GPU'dan hızlı** (kontrast germe 0.21 ms'ye karşı 0.78
+  ms). 1024x768 görüntüde iş çok küçük; kernel başlatma, atomik işlemler ve min/max ile histogramın
+  CPU'ya geri kopyalanması (iki kernel arasında senkronizasyon) toplam süreye baskın geliyor. GPU,
+  ancak işlem yoğunluğu arttığında (CLAHE, medyan) ya da görüntü büyüdüğünde öne geçiyor:
+  CLAHE'de GPU OpenCV'den 2.8 kat hızlı.
+- Süreler görüntünün GPU'ya ilk kopyalanmasını içermiyor. İlk çağrıdaki JIT derlemesi ölçüme
+  katılmadı.
+
+Kernel'ler önce Numba'nın CUDA simülatöründe, sonra Colab'da T4 GPU üzerinde test edildi.
+Defteri tekrar çalıştırmak için Colab'da *Çalışma zamanı → T4 GPU* seçilip tüm hücreler çalıştırılır.

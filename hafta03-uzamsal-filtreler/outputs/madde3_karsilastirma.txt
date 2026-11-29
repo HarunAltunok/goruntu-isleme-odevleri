@@ -1,0 +1,3 @@
+Kırpma limiti 2.0, ızgara (8, 8)
+OpenCV CLAHE: 3.90 ms   kendi CLAHE: 16.41 ms
+En büyük fark: 1   farklı piksel: 48 / 786432   ortalama mutlak fark: 0.00006

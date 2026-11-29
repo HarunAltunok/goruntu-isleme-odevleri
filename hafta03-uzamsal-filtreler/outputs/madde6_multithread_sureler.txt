@@ -1,0 +1,6 @@
+Madde                   1 thread (ms)  4 thread (ms)   hızlanma  aynı mı
+1 Kontrast germe                 1.22           0.55      2.22x  True
+2 Histogram eşitleme             1.68           1.38      1.22x  True
+3 CLAHE                         15.69           7.23      2.17x  True
+4 Ortalama 3x3                   3.40           1.39      2.44x  True
+5 Medyan 5x5                   137.66          41.75      3.30x  True

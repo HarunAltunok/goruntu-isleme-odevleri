@@ -1,0 +1,5 @@
+Tuz-biber (%10)   PSNR: 14.79 dB
+5x5 ortalama      PSNR: 25.75 dB
+OpenCV medyan 5x5 PSNR: 34.63 dB   süre: 4.84 ms
+Kendi medyan 5x5  PSNR: 34.63 dB   süre: 138.63 ms
+İki medyan arasındaki en büyük fark: 0

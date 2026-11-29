@@ -1,0 +1,6 @@
+Eşikler: düşük=40, yüksek=100, Gauss 5x5 sigma=1.4
+Fotoğraf: kendi Canny 123.9 ms, OpenCV Canny 9.91 ms
+Kendi Canny kenar pikseli: 30586, OpenCV: 30723
+Birebir aynı piksel oranı: 99.58%
+1 px toleransla OpenCV'ye göre: kesinlik=0.988 duyarlılık=0.982 F1=0.985
+Sentetik (gerçek kenara göre F1): kendi=0.944  OpenCV=0.942

@@ -1,0 +1,19 @@
+DOĞRULUK (gürültülü sentetik görüntü, σ_gürültü=15, 2 px tolerans, en iyi eşik)
+Yöntem            Gauss      F1  Kesinlik  Duyarlılık      Eşik
+Prewitt             yok   0.846     0.871       0.822     132.1
+Sobel               yok   0.829     0.843       0.816     183.5
+Laplacian 3x3       yok   0.061     0.033       0.377     246.7
+LoG 7x7             yok   0.311     0.332       0.291      21.5
+Canny (OpenCV)      yok   0.853     0.862       0.844     230.0
+Prewitt             var   0.920     0.944       0.897      65.8
+Sobel               var   0.922     0.945       0.901      87.8
+Laplacian 3x3       var   0.345     0.385       0.313      19.1
+LoG 7x7             var   0.705     0.849       0.603       6.5
+Canny (OpenCV)      var   0.977     0.969       0.985      90.0
+
+ÇALIŞMA ZAMANI (1024x768, Gauss + filtre + eşik, 30 tekrar medyanı)
+Prewitt             2.37 ms
+Sobel               2.37 ms
+Laplacian 3x3       2.53 ms
+LoG 7x7             3.63 ms
+Canny (OpenCV)      0.59 ms

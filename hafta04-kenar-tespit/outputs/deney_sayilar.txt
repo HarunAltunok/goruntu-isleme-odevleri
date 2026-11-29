@@ -1,0 +1,18 @@
+DENEY 1 - Gauss sigma (eşikler 40/100)
+sigma=0.5                              kenar pikseli (foto):  40868   sentetik: kesinlik 0.033  duyarlılık 1.000  F1 0.063
+sigma=1.0                              kenar pikseli (foto):  33779   sentetik: kesinlik 0.984  duyarlılık 0.974  F1 0.979
+sigma=1.4                              kenar pikseli (foto):  30586   sentetik: kesinlik 1.000  duyarlılık 0.859  F1 0.924
+sigma=3.0                              kenar pikseli (foto):  28108   sentetik: kesinlik 1.000  duyarlılık 0.838  F1 0.912
+
+DENEY 2 - Histerezis eşikleri (sigma 1.4)
+düşük=10, yüksek=30                    kenar pikseli (foto):  59579   sentetik: kesinlik 0.025  duyarlılık 0.999  F1 0.049
+düşük=20, yüksek=50                    kenar pikseli (foto):  47551   sentetik: kesinlik 0.639  duyarlılık 0.999  F1 0.779
+düşük=40, yüksek=100                   kenar pikseli (foto):  30586   sentetik: kesinlik 1.000  duyarlılık 0.859  F1 0.924
+düşük=80, yüksek=200                   kenar pikseli (foto):  14990   sentetik: kesinlik 1.000  duyarlılık 0.484  F1 0.653
+
+DENEY 3 - Bir adım atlanırsa (sigma 1.4, eşikler 40/100)
+Tam Canny                              kenar pikseli (foto):  30586   sentetik: kesinlik 1.000  duyarlılık 0.859  F1 0.924
+Gauss YOK                              kenar pikseli (foto):  43631   sentetik: kesinlik 0.029  duyarlılık 1.000  F1 0.055
+NMS YOK                                kenar pikseli (foto): 173074   sentetik: kesinlik 0.778  duyarlılık 0.859  F1 0.816
+Histerezis YOK (tek eşik 100)          kenar pikseli (foto):  20964   sentetik: kesinlik 1.000  duyarlılık 0.765  F1 0.867
+Histerezis YOK (tek eşik 40)           kenar pikseli (foto):  42476   sentetik: kesinlik 0.600  duyarlılık 0.999  F1 0.750

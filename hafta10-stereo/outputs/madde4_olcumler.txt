@@ -1,0 +1,15 @@
+Kendi SGBM (P1=8, P2=32, 8 yön, 5x5 SAD): hatalı %11.07, ort. hata 0.99, süre 0.16 s
+Aynı maliyetle yalnız blok eşleştirme (5x5 SAD): hatalı %28.46, ort. hata 1.99
+
+  P1    P2  hatalı %  ort. hata
+   0     0     28.46       1.99
+   2     8     14.37       1.18
+   8    32     11.07       0.99
+   8    96     11.90       0.92
+   8   256     13.39       0.95
+  32   512     17.33       1.13
+
+Yön sayısı (P1=8, P2=32):
+  1 yön (soldan sağa)    hatalı %18.37
+  4 yön (yatay+dikey)    hatalı %11.55
+  8 yön                  hatalı %11.07

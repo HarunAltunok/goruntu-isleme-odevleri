@@ -1,0 +1,7 @@
+Hatalı: |fark - gerçek| > 1 piksel. Kendi blok eşleştirmem, blok 9x9, 32 fark seviyesi.
+Maliyet      süre  hatalı %  ort. hata  hatalı % (parlaklık farkı)
+SAD          34ms     21.32       1.57                       83.88
+SSD          32ms     22.90       1.72                       76.50
+ZNCC        143ms     22.18       1.82                       24.70
+
+Blok boyutu etkisi (SAD): 3x3: %38.5  5x5: %28.5  9x9: %21.3  15x15: %18.6  21x21: %18.7

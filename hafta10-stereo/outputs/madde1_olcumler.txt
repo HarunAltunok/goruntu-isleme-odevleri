@@ -1,0 +1,4 @@
+Hatalı: |fark - gerçek| > 1 piksel, 3. görüntüye hizalı gerçek fark haritasına göre
+Yöntem           süre  hatalı %  kapsama %  hatalı (bulunanlarda) %  ort. hata
+StereoBM        2.8ms     29.80      80.27                    12.54       7.15
+StereoSGBM      7.5ms     15.00      92.49                     8.10       3.09

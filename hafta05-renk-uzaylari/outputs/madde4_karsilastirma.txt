@@ -1,0 +1,6 @@
+Görüntü                            boyut   renk tonu uyumu  ort. |ΔL|
+image_0_1000                   789x478              38.7%       2.07
+image_0_1928                   581x478              73.6%       2.70
+image_0_898                     61x263              40.4%       1.20
+pngImg_29                      128x604               5.4%       0.74
+pngImg_56                      643x520              72.8%       2.42

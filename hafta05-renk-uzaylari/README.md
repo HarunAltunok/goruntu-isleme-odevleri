@@ -74,9 +74,10 @@ var. L 0–100 aralığında olduğundan bu fark %0.4'ün altında ve gözle gö
 
 ## Madde 4 – X-ray renklendirme
 
-> **Veri bekleniyor:** [HUMS X-ray veri seti](https://www.kaggle.com/datasets/orvile/hums-x-ray-dataset)
-> Kaggle hesabı gerektirdiği için `ThreadsRGB` klasöründen 5 görüntünün `resimler/xray/` içine
-> konması gerekiyor. Kod hazır, görüntüler eklenince `python madde4_xray.py` çalıştırılacak.
+Veri: [HUMS X-ray veri seti](https://www.kaggle.com/datasets/orvile/hums-x-ray-dataset). Ödev metninde
+"ThreadsRGB" diye geçen klasörün veri setindeki adı `ThreatsRGB` (150 görüntü). Seçimde öznellik
+olmasın diye sıralı listeden her 30 görüntüde bir alındı (`resimler/xray/`, 5 görüntü).
+Her görüntü önce kendi `bgr2gray` fonksiyonumla griye çevrildi, sonra aşağıdaki paletle renklendirildi.
 
 **Palet seçimi:** Havalimanı güvenlik tarayıcılarında operatörlerin alıştığı standart renk kodu
 kullanıldı:
@@ -95,6 +96,43 @@ Bu sıranın seçilme sebepleri:
 - Turuncu ile mavi gözün en kolay ayırdığı zıt renk çiftlerinden biri. Tehdit açısından en kritik iki
   sınıf olan organik (patlayıcı) ve metal (silah) bu yüzden birbirinden net ayrılıyor.
 - Renkler parlaklığa göre sıralı olduğu için gri görüntüdeki yoğunluk bilgisi kaybolmuyor.
+
+![](outputs/madde4_palet.png)
+
+![](outputs/madde4_xray_karsilastirma.png)
+
+| Görüntü | Boyut | Renk tonu uyumu (doygun piksellerde ±40°) |
+|---|---|---|
+| image_0_1000 (bıçaklar) | 789x478 | %38.7 |
+| image_0_1928 (test valizi) | 581x478 | %73.6 |
+| image_0_898 (tek bıçak) | 61x263 | %40.4 |
+| pngImg_29 (küçük nesne) | 128x604 | %5.4 |
+| pngImg_56 (test valizi) | 643x520 | %72.8 |
+
+**Orijinal ile üretilen görüntü arasındaki farkın yorumu:**
+
+Orijinal görüntüler **çift enerjili** tarayıcıdan geliyor. Nesne iki farklı enerjide ışınlanıyor ve
+iki zayıflamanın oranından malzemenin **atom numarası** (organik mi, metal mi) tahmin ediliyor.
+Renk bu malzeme bilgisini taşıyor. Gri görüntüye geçince bu bilgi kayboluyor. Geriye yalnızca
+toplam zayıflama kalıyor, o da **kalınlık × yoğunluk** ile orantılı. Bu yüzden:
+
+- **Kalın organik nesneler mavi görünüyor.** Test valizlerindeki kalın plastik/organik bloklar
+  (orijinalde koyu turuncu) çok zayıflattığı için gri görüntüde koyu çıkıyor, palet de onları
+  metal rengine boyuyor. Tersine, valiz kenarındaki gibi ince metaller açık gri çıkıp yeşile kayıyor.
+- **İnce metal bıçaklar yeşil/turuncu.** image_0_1000 ve image_0_898'deki bıçaklar orijinalde
+  mavi (metal). Ama ince oldukları için ışını az zayıflatıyorlar, gri seviyeleri organik bir nesneninkine
+  yakın. Uyumun %40 civarında kalmasının sebebi bu.
+- **Kalın ve homojen bölgelerde uyum yüksek.** Test valizlerinde nesnelerin çoğu için kalınlık ile
+  malzeme aynı yönde değişiyor. Bu yüzden ton uyumu %73'e çıkıyor ve genel görünüm orijinale benziyor.
+- **pngImg_29'da uyum %5.** Görüntüdeki doygun piksellerin çoğu orijinaldeki pembe/mor işaret
+  çizgileri. Bu renk standart paletin dışında (tarayıcının "ayırt edilemedi" işareti) ve gri
+  seviyeden geri üretilemez.
+- Parlaklık (L) farkı ortalama yalnızca 0.7–2.7 birim. Yani yeniden renklendirme yoğunluk bilgisini
+  koruyor, kaybolan yalnızca malzeme sınıfı.
+
+**Sonuç:** Tek bir gri kanaldan malzeme sınıfını kesin olarak geri üretmek mümkün değil. Ödevdeki
+renklendirme operatörün göz yorgunluğunu azaltıyor ve yoğun bölgeleri hızlı fark ettiriyor. Ama
+"mavi = kesin metal" gibi bir yorum için çift enerjili orijinal renk bilgisi gerekli.
 
 ---
 

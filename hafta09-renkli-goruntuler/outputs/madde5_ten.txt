@@ -1,0 +1,4 @@
+RGB    ten olarak işaretlenen: %26.43
+YCrCb  ten olarak işaretlenen: %29.26
+HSV    ten olarak işaretlenen: %8.60
+Üç kuralın da ten dediği: %6.79, yalnız RGB: %16.99, yalnız YCrCb: %19.27, yalnız HSV: %0.02

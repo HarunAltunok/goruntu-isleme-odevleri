@@ -1,0 +1,13 @@
+MADDE 2 - dosya boyutları
+Dosya                       çözünürlük  kanal  piksel verisi   disk boyutu  fark (başlık+palet)
+renkli_1000.bmp             1000x1000       3      3,000,000     3,000,054                   54
+madde2_gri_1000.bmp         1000x1000       1      1,000,000     1,001,078                1,078
+Oran (renkli / gri): 2.997
+
+MADDE 3 - 8K BMP: 7680x4320x3 = 99,532,800 bayt, dosya 99,532,854 bayt, okuma 24 ms (ölçüme dahil değil)
+Yöntem                                 medyan     en iyi       GB/s  sonuç
+NumPy bit kaydırma (x >> 1)            7.77ms     7.44ms      12.80  aşağı yuvarlama
+NumPy tam sayı bölme (x // 2)          6.68ms     6.40ms      14.89  aşağı yuvarlama
+OpenCV cv2.divide(x, 2)                3.69ms     3.48ms      26.98  en fazla 1 fark (en yakına yuvarlama)
+OpenCV convertScaleAbs(0.5)           12.94ms    12.63ms       7.69  en fazla 1 fark (en yakına yuvarlama)
+Kaydetme: 21 ms (ölçüme dahil değil)

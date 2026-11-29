@@ -1,0 +1,4 @@
+Görüntü: 1024x768 = 786432 piksel
+NumPy   1 thread:    1.342 ms   4 thread:    0.843 ms   hızlanma: 1.59x
+Döngü   1 thread:     11.5 ms   4 thread:     12.0 ms   hızlanma: 0.96x
+Birleştirilmiş histogram cv2.calcHist ile birebir aynı.

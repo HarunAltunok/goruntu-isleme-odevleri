@@ -1,0 +1,4 @@
+Görüntü: 1024x768, parça başına [-60, -20, 20, 60] eklendi
+NumPy   1 thread:    0.108 ms   4 thread:    0.225 ms   hızlanma: 0.48x
+Döngü   1 thread:     63.5 ms   4 thread:     63.7 ms   hızlanma: 1.00x
+Tüm yöntemlerin çıktısı birebir aynı.

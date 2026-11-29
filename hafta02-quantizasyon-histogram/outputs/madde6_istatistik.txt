@@ -1,0 +1,4 @@
+Orijinal               min=  1 max=255 ortalama=129.23 std= 73.17 kullanılan seviye=255
+0.75 * x               min=  1 max=191 ortalama= 96.92 std= 54.88 kullanılan seviye=191
+0.75 * x + 20          min= 21 max=211 ortalama=116.92 std= 54.88 kullanılan seviye=191
+İki sonuç arasındaki fark: min=20 max=20 (her pikselde tam 20, kırpma olmadığı için)

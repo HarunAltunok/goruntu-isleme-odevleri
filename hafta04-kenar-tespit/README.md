@@ -8,6 +8,7 @@
 | 6 – LoG 7x7, Gauss'lu ve Gauss'suz filtrelerle kıyas | [madde5_6_laplacian_log.py](madde5_6_laplacian_log.py), [madde7_karsilastirma.py](madde7_karsilastirma.py) |
 | 7 – OpenCV Canny, süre ve doğruluk karşılaştırması | [madde7_karsilastirma.py](madde7_karsilastirma.py) |
 | Ödev 1 – Canny'nin sıfırdan yazılması | [odev_canny.py](odev_canny.py) |
+| Ödev 2 – Canny adımlarının neden gerekli olduğunun tartışması | **[canny_adimlari_tartisma.md](canny_adimlari_tartisma.md)**, deneyler: [canny_deneyler.py](canny_deneyler.py) |
 
 Ortak çekirdekler ve doğruluk fonksiyonları [kenar.py](kenar.py), test görüntüleri
 [goruntu_hazirla.py](goruntu_hazirla.py) ile üretildi:

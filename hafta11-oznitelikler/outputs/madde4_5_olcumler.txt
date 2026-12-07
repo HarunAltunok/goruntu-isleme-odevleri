@@ -1,0 +1,4 @@
+SIFT: 1000 anahtar nokta, tanımlayıcı 128 x float32 (float, 128 boyut), 26.3 ms
+ORB: 1000 anahtar nokta, tanımlayıcı 32 x uint8 (256 bit ikili), 5.4 ms
+SIFT eşleştirme (30° dönme, 0.7 ölçek, parlaklık): 630 eşleşme, 615 doğru (%97.6)
+ORB eşleştirme (30° dönme, 0.7 ölçek, parlaklık): 437 eşleşme, 415 doğru (%95.0)

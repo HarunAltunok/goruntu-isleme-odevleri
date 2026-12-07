@@ -1,0 +1,5 @@
+Görüntü 1024x768
+n= 3:   21.3 ms, kullanılan sele sayısı 8
+n= 7:   19.2 ms, kullanılan sele sayısı 8
+n=15:   16.4 ms, kullanılan sele sayısı 8
+n=31:   17.3 ms, kullanılan sele sayısı 8

@@ -1,0 +1,2 @@
+LBP: 256 selelik histogram; uniform LBP: 10 selelik histogram
+HOG: 64x48 hücre (16x16 piksel), 2961 blok (2x2 hücre), 9 yön -> 106596 boyut

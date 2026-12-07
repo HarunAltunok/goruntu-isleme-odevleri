@@ -1,0 +1,25 @@
+YEREL ÖZNİTELİKLER: doğru eşleşme sayısı / doğru oranı (FAST: tekrarlanabilirlik)
+Dönüşüm                     FAST (tekrar.)                  SIFT                   ORB    BRIEF (FAST+BRIEF)
+Döndürme 30°                           %82             633 / %97             580 / %94               2 / %11
+Ölçek 0.6                              %91             521 / %97             361 / %98              24 / %73
+Parlaklık x0.6+60                      %43            953 / %100            936 / %100             373 / %88
+Gauss gürültü σ=20                     %64             541 / %96             716 / %98             493 / %94
+Bulanıklık 7x7                         %15             418 / %96             483 / %95             110 / %63
+
+GLOBAL ÖZNİTELİKLER: orijinal ile dönüştürülmüş görüntünün benzerliği (korelasyon, 1 = aynı)
+Dönüşüm                                        HOG           LBP (uniform hist.)   Renk histogramı (HSV 8x8x8)
+Döndürme 30°                                 0.014                         0.879                         0.873
+Ölçek 0.6                                    0.093                         0.459                         0.598
+Parlaklık x0.6+60                            0.993                         0.948                         0.391
+Gauss gürültü σ=20                           0.922                        -0.271                         0.459
+Bulanıklık 7x7                               0.967                         0.982                         0.998
+FARKLI SAHNE (kahve)                        -0.052                         0.957                         0.201
+
+SÜRE (1024x768, 5 tekrar medyanı) ve VEKTÖR BOYU
+  FAST (yalnız dedektör)      0.4 ms
+  SIFT                       27.1 ms   1000 nokta x 128 float
+  ORB                         5.3 ms   1000 nokta x 32 bayt
+  BRIEF (FAST+BRIEF)          9.4 ms   912 nokta x 32 bayt
+  HOG                         2.3 ms   5940 boyut
+  LBP (uniform hist.)        17.7 ms   10 boyut
+  Renk histogramı (HSV 8x8x8)      0.8 ms   512 boyut

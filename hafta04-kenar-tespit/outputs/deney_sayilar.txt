@@ -4,7 +4,7 @@ sigma=1.0                              kenar pikseli (foto):  33779   sentetik: 
 sigma=1.4                              kenar pikseli (foto):  30586   sentetik: kesinlik 1.000  duyarlılık 0.859  F1 0.924
 sigma=3.0                              kenar pikseli (foto):  28108   sentetik: kesinlik 1.000  duyarlılık 0.838  F1 0.912
 
-DENEY 2 - Histerezis eşikleri (sigma 1.4)
+DENEY 2 - Histerezis eşikleri (olmadigma 1.4)
 düşük=10, yüksek=30                    kenar pikseli (foto):  59579   sentetik: kesinlik 0.025  duyarlılık 0.999  F1 0.049
 düşük=20, yüksek=50                    kenar pikseli (foto):  47551   sentetik: kesinlik 0.639  duyarlılık 0.999  F1 0.779
 düşük=40, yüksek=100                   kenar pikseli (foto):  30586   sentetik: kesinlik 1.000  duyarlılık 0.859  F1 0.924

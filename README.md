@@ -13,6 +13,8 @@ Harun Altunok
 | 7 | FFT | [hafta07-fft](hafta07-fft) |
 | 9 | Renkli Görüntüler | [hafta09-renkli-goruntuler](hafta09-renkli-goruntuler) |
 | 10 | Stereo Eşleştirme | [hafta10-stereo](hafta10-stereo) |
+| 11 | Öznitelik Çıkarma (LBP, HOG, SIFT, ORB) | [hafta11-oznitelikler](hafta11-oznitelikler) |
+| 12 | Şablon Eşleştirme | [hafta12-sablon-eslestirme](hafta12-sablon-eslestirme) |
 
 Hafta 8'de ödev yoktu. Her klasörde kod, kullanılan görüntüler, çıktılar ve sonuçların yorumlandığı bir README bulunur.
 

@@ -1,0 +1,97 @@
+{
+ "video": "konveyor_kolay.mp4",
+ "kare_sayisi": 400,
+ "fps": 25,
+ "cizgi_x": 480,
+ "dogru_sayi": 14,
+ "tuzaklar": {
+  "kare_pul": 0,
+  "somun": 0
+ },
+ "gecisler": [
+  {
+   "id": 0,
+   "tur": "rondela",
+   "cizgi_karesi": 92,
+   "y": 194
+  },
+  {
+   "id": 1,
+   "tur": "rondela",
+   "cizgi_karesi": 119,
+   "y": 224
+  },
+  {
+   "id": 2,
+   "tur": "rondela",
+   "cizgi_karesi": 143,
+   "y": 189
+  },
+  {
+   "id": 3,
+   "tur": "rondela",
+   "cizgi_karesi": 167,
+   "y": 235
+  },
+  {
+   "id": 4,
+   "tur": "rondela",
+   "cizgi_karesi": 194,
+   "y": 162
+  },
+  {
+   "id": 5,
+   "tur": "rondela",
+   "cizgi_karesi": 212,
+   "y": 225
+  },
+  {
+   "id": 6,
+   "tur": "rondela",
+   "cizgi_karesi": 233,
+   "y": 210
+  },
+  {
+   "id": 7,
+   "tur": "rondela",
+   "cizgi_karesi": 259,
+   "y": 171
+  },
+  {
+   "id": 8,
+   "tur": "rondela",
+   "cizgi_karesi": 279,
+   "y": 151
+  },
+  {
+   "id": 9,
+   "tur": "rondela",
+   "cizgi_karesi": 302,
+   "y": 137
+  },
+  {
+   "id": 10,
+   "tur": "rondela",
+   "cizgi_karesi": 320,
+   "y": 171
+  },
+  {
+   "id": 11,
+   "tur": "rondela",
+   "cizgi_karesi": 339,
+   "y": 165
+  },
+  {
+   "id": 12,
+   "tur": "rondela",
+   "cizgi_karesi": 359,
+   "y": 140
+  },
+  {
+   "id": 13,
+   "tur": "rondela",
+   "cizgi_karesi": 382,
+   "y": 157
+  }
+ ]
+}

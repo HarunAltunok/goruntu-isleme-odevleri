@@ -1,0 +1,20 @@
+fikstur_A, eşik 0.6: NMS sonrası 23 tespit
+  sınıflama doğru cevapla uyumu: 24/24
+  yalnız eşiğe güvenilseydi ('tespit = doğru parça'): 21/24 cep doğru
+    doğru parça sanılan sorunlu cepler: (1,4) ters/egik, (2,2) kusurlu, (3,3) ters/egik
+    kaçırılan doğru parçalar: yok
+fikstur_A, eşik 0.8: NMS sonrası 21 tespit
+  sınıflama doğru cevapla uyumu: 24/24
+  yalnız eşiğe güvenilseydi ('tespit = doğru parça'): 23/24 cep doğru
+    doğru parça sanılan sorunlu cepler: (2,2) kusurlu
+    kaçırılan doğru parçalar: yok
+fikstur_B, eşik 0.6: NMS sonrası 20 tespit
+  sınıflama doğru cevapla uyumu: 24/24
+  yalnız eşiğe güvenilseydi ('tespit = doğru parça'): 20/24 cep doğru
+    doğru parça sanılan sorunlu cepler: (1,0) ters/egik, (1,3) kusurlu, (3,1) kusurlu, (3,5) ters/egik
+    kaçırılan doğru parçalar: yok
+fikstur_B, eşik 0.8: NMS sonrası 18 tespit
+  sınıflama doğru cevapla uyumu: 24/24
+  yalnız eşiğe güvenilseydi ('tespit = doğru parça'): 22/24 cep doğru
+    doğru parça sanılan sorunlu cepler: (1,3) kusurlu, (3,1) kusurlu
+    kaçırılan doğru parçalar: yok

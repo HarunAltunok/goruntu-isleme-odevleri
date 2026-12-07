@@ -1,0 +1,21 @@
+MADDE 4 - sayım (TM_CCOEFF_NORMED, eşik 0.7, NMS 0.2)
+  kolay : sayılan 14, doğru cevap 14 rondela (tuzak: {'kare_pul': 0, 'somun': 0}) -> sayılanların dağılımı {'rondela': 14, 'kare_pul': 0, 'somun': 0, 'hayalet': 0}
+  zor   : sayılan 22, doğru cevap 15 rondela (tuzak: {'kare_pul': 2, 'somun': 5}) -> sayılanların dağılımı {'rondela': 15, 'kare_pul': 2, 'somun': 5, 'hayalet': 0}
+
+MADDE 5 - zor video, eşik taraması
+  eşik  sayılan   rondela  kare pul   somun  hayalet   (doğru: 15 rondela, tuzak {'kare_pul': 2, 'somun': 5})
+  0.50       22        15         2       5        0
+  0.55       22        15         2       5        0
+  0.60       22        15         2       5        0
+  0.65       22        15         2       5        0
+  0.70       22        15         2       5        0
+  0.75       21        15         2       4        0
+  0.80       20        15         2       3        0
+  0.85        8         7         0       1        0
+  0.90        5         5         0       0        0
+Rondelaların kaçmaya başladığı ilk eşik: 0.85
+Kare pul / somunun hâlâ sayıldığı en yüksek eşik: 0.85
+
+Fikstür şablonu (sablon_parca.png) kolay videoda:
+  karelerdeki en yüksek NCC: ortalama 0.454, en fazla 0.457  (sahneden kırpılmış şablonla: ortalama 0.965)
+  sayım: eşik 0.5: 0, eşik 0.6: 0, eşik 0.7: 0

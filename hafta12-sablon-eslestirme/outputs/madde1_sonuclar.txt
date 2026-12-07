@@ -1,0 +1,7 @@
+Yöntem                en iyi konum            skor  sonuç
+TM_SQDIFF                 (42, 72)       4.768e-07  DOĞRU (cep (0,0) dogru)
+TM_SQDIFF_NORMED          (42, 72)       2.353e-15  DOĞRU (cep (0,0) dogru)
+TM_CCORR                (346, 348)       2.056e+08  YANLIŞ (cep (2,2) kusurlu_delik)
+TM_CCORR_NORMED           (42, 72)               1  DOĞRU (cep (0,0) dogru)
+TM_CCOEFF                 (42, 72)       3.193e+07  DOĞRU (cep (0,0) dogru)
+TM_CCOEFF_NORMED          (42, 72)               1  DOĞRU (cep (0,0) dogru)

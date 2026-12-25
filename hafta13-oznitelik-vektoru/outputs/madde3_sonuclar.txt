@@ -1,0 +1,25 @@
+a) Kendi ölçütlerim ile hazır fonksiyonların farkı (yüz - bayrak, renk vektörü)
+   Öklid    : 0.0e+00  (cv2.norm)
+   ki-kare  : 0.0e+00  (cv2.compareHist CHISQR_ALT / 4)
+   kesişim  : 0.0e+00  (cv2.compareHist INTERSECT)
+   kosinüs  : 0.0e+00  (numpy)
+
+b) 'yüz' ROI'sine yakınlık = 1 / (1 + Öklid)  (1 = aynı)
+   aday                        renk           lbp           hog  renk+lbp+hog
+   aynı ROI                   1.000         1.000         1.000         1.000
+   10 piksel kaymış           0.883         0.715         0.634         0.583
+   %20 geniş ROI              0.831         0.705         0.655         0.587
+   15° dönmüş                 0.887         0.673         0.602         0.546
+   parlaklık x0.7             0.705         0.878         0.940         0.692
+   gürültü σ=15               0.788         0.558         0.805         0.535
+   FARKLI: bayrak             0.482         0.508         0.498         0.362
+   FARKLI: giysi              0.508         0.515         0.483         0.367
+   pay (en kötü benzer - en iyi farklı):  renk +0.197  lbp +0.043  hog +0.104  renk+lbp+hog +0.168
+
+c) 15 resimde (5 sınıf x 3) en yakın komşusu aynı sınıftan olan resim sayısı
+                          Öklid   kosinüs   ki-kare   kesişim
+   renk                    7/15      7/15      7/15      8/15
+   lbp                     9/15      9/15      8/15      7/15
+   hog                    10/15     10/15      8/15      6/15
+   renk+lbp+hog           10/15     10/15      9/15      8/15
+   birleşik vektörde ortalama yakınlık: aynı sınıf 0.457, farklı sınıf 0.399

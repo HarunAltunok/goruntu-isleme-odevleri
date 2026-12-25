@@ -1,0 +1,7 @@
+sınıf         toplam  alınan  eğitim  test
+airplanes        800     100      70    30
+Motorbikes       798     100      70    30
+watch            239     100      70    30
+bonsai           128     100      70    30
+butterfly         91      91      64    27
+toplam                   491     344   147

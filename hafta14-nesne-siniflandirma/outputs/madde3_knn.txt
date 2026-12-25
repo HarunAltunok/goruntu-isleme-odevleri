@@ -1,0 +1,16 @@
+k     kendi (Öklid)   cv2 KNearest   aynı tahmin   kendi (ki-kare)
+1            80.27%         80.27%       147/147            89.80%
+3            82.31%         81.63%       142/147            89.80%
+      farklı: test 19, gerçek airplanes, kendi bonsai, cv2 watch, komşular ['bonsai', 'watch', 'butterfly']
+      farklı: test 64, gerçek watch, kendi butterfly, cv2 watch, komşular ['butterfly', 'watch', 'bonsai']
+      farklı: test 117, gerçek bonsai, kendi bonsai, cv2 airplanes, komşular ['bonsai', 'airplanes', 'Motorbikes']
+      farklı: test 120, gerçek butterfly, kendi butterfly, cv2 watch, komşular ['butterfly', 'watch', 'bonsai']
+      farklı: test 128, gerçek butterfly, kendi watch, cv2 Motorbikes, komşular ['watch', 'bonsai', 'Motorbikes']
+5            80.95%         79.59%       142/147            89.80%
+      farklı: test 15, gerçek airplanes, kendi watch, cv2 airplanes, komşular ['watch', 'airplanes', 'airplanes', 'watch', 'Motorbikes']
+      farklı: test 81, gerçek watch, kendi butterfly, cv2 airplanes, komşular ['butterfly', 'airplanes', 'airplanes', 'watch', 'butterfly']
+      farklı: test 99, gerçek bonsai, kendi bonsai, cv2 Motorbikes, komşular ['bonsai', 'butterfly', 'bonsai', 'Motorbikes', 'Motorbikes']
+      farklı: test 118, gerçek bonsai, kendi bonsai, cv2 Motorbikes, komşular ['bonsai', 'bonsai', 'watch', 'Motorbikes', 'Motorbikes']
+      farklı: test 131, gerçek butterfly, kendi butterfly, cv2 Motorbikes, komşular ['butterfly', 'Motorbikes', 'butterfly', 'Motorbikes', 'watch']
+en yakın 5 uzaklıkta en büyük fark (cv2 uzaklığın karesini verir): 7.5e-07
+süre (147 test x 344 eğitim): kendi 121 ms, cv2 2.4 ms (10 tekrar ortalaması)

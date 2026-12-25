@@ -15,6 +15,8 @@ Harun Altunok
 | 10 | Stereo Eşleştirme | [hafta10-stereo](hafta10-stereo) |
 | 11 | Öznitelik Çıkarma (LBP, HOG, SIFT, ORB) | [hafta11-oznitelikler](hafta11-oznitelikler) |
 | 12 | Şablon Eşleştirme | [hafta12-sablon-eslestirme](hafta12-sablon-eslestirme) |
+| 13 | Öznitelik Vektörü Oluşturma | [hafta13-oznitelik-vektoru](hafta13-oznitelik-vektoru) |
+| 14 | Nesne Sınıflandırma (kNN, SVM, RTrees) | [hafta14-nesne-siniflandirma](hafta14-nesne-siniflandirma) |
 
 Hafta 8'de ödev yoktu. Her klasörde kod, kullanılan görüntüler, çıktılar ve sonuçların yorumlandığı bir README bulunur.
 
@@ -23,3 +25,5 @@ Hafta 8'de ödev yoktu. Her klasörde kod, kullanılan görüntüler, çıktıla
 ```bash
 pip install -r requirements.txt
 ```
+
+Hafta 14 `cv2.ml` modülünü kullandığı için kendi klasöründeki `requirements.txt` (OpenCV 4) ile çalıştırılır.

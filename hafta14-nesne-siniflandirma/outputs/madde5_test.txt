@@ -1,0 +1,88 @@
+knn: doğruluk %80.27 (118/147)
+  gerçek \ tahmin   airplanes  Motorbikes       watch      bonsai   butterfly
+  airplanes                27           0           1           1           1
+  Motorbikes                0          30           0           0           0
+  watch                     0           2          20           3           5
+  bonsai                    1           2           1          26           0
+  butterfly                 2           3           5           2          15
+svm_dogrusal: doğruluk %95.24 (140/147)
+  gerçek \ tahmin   airplanes  Motorbikes       watch      bonsai   butterfly
+  airplanes                30           0           0           0           0
+  Motorbikes                0          30           0           0           0
+  watch                     0           0          26           0           4
+  bonsai                    1           0           0          28           1
+  butterfly                 0           0           1           0          26
+svm_rbf: doğruluk %95.92 (141/147)
+  gerçek \ tahmin   airplanes  Motorbikes       watch      bonsai   butterfly
+  airplanes                30           0           0           0           0
+  Motorbikes                0          30           0           0           0
+  watch                     0           0          26           0           4
+  bonsai                    0           0           0          28           2
+  butterfly                 0           0           0           0          27
+rtrees: doğruluk %94.56 (139/147)
+  gerçek \ tahmin   airplanes  Motorbikes       watch      bonsai   butterfly
+  airplanes                30           0           0           0           0
+  Motorbikes                1          29           0           0           0
+  watch                     0           1          26           1           2
+  bonsai                    0           0           0          29           1
+  butterfly                 0           1           0           1          25
+
+Çapraz doğrulamaya göre en iyi model: svm_dogrusal (%94.19)
+
+öznitelik         boyut   doğruluk   sınıf bazında doğru
+renk                128     56.46%   airplanes 17/30, Motorbikes 26/30, watch 15/30, bonsai 14/30, butterfly 11/27
+lbp                 944     89.12%   airplanes 30/30, Motorbikes 28/30, watch 28/30, bonsai 22/30, butterfly 23/27
+hog                1764     95.24%   airplanes 30/30, Motorbikes 29/30, watch 26/30, bonsai 30/30, butterfly 25/27
+renk+lbp+hog       2836     95.24%   airplanes 30/30, Motorbikes 30/30, watch 26/30, bonsai 28/30, butterfly 26/27
+
+Yanlış sınıflandırılan resimler
+  svm_dogrusal  watch/image_0041.jpg         -> butterfly
+  svm_dogrusal  watch/image_0236.jpg         -> butterfly
+  svm_dogrusal  watch/image_0103.jpg         -> butterfly
+  svm_dogrusal  watch/image_0215.jpg         -> butterfly
+  svm_dogrusal  bonsai/image_0083.jpg        -> butterfly
+  svm_dogrusal  bonsai/image_0079.jpg        -> airplanes
+  svm_dogrusal  butterfly/image_0086.jpg     -> watch
+  rtrees        Motorbikes/image_0267.jpg    -> airplanes
+  rtrees        watch/image_0041.jpg         -> bonsai
+  rtrees        watch/image_0103.jpg         -> butterfly
+  rtrees        watch/image_0215.jpg         -> butterfly
+  rtrees        watch/image_0238.jpg         -> Motorbikes
+  rtrees        bonsai/image_0071.jpg        -> butterfly
+  rtrees        butterfly/image_0009.jpg     -> Motorbikes
+  rtrees        butterfly/image_0038.jpg     -> bonsai
+  svm_rbf       watch/image_0041.jpg         -> butterfly
+  svm_rbf       watch/image_0236.jpg         -> butterfly
+  svm_rbf       watch/image_0103.jpg         -> butterfly
+  svm_rbf       watch/image_0215.jpg         -> butterfly
+  svm_rbf       bonsai/image_0009.jpg        -> butterfly
+  svm_rbf       bonsai/image_0083.jpg        -> butterfly
+  knn           airplanes/image_0172.jpg     -> butterfly
+  knn           airplanes/image_0446.jpg     -> watch
+  knn           airplanes/image_0352.jpg     -> bonsai
+  knn           watch/image_0145.jpg         -> bonsai
+  knn           watch/image_0023.jpg         -> butterfly
+  knn           watch/image_0076.jpg         -> bonsai
+  knn           watch/image_0068.jpg         -> butterfly
+  knn           watch/image_0041.jpg         -> butterfly
+  knn           watch/image_0103.jpg         -> butterfly
+  knn           watch/image_0030.jpg         -> Motorbikes
+  knn           watch/image_0027.jpg         -> butterfly
+  knn           watch/image_0215.jpg         -> bonsai
+  knn           watch/image_0238.jpg         -> Motorbikes
+  knn           bonsai/image_0074.jpg        -> watch
+  knn           bonsai/image_0091.jpg        -> Motorbikes
+  knn           bonsai/image_0050.jpg        -> airplanes
+  knn           bonsai/image_0029.jpg        -> Motorbikes
+  knn           butterfly/image_0032.jpg     -> watch
+  knn           butterfly/image_0058.jpg     -> bonsai
+  knn           butterfly/image_0078.jpg     -> Motorbikes
+  knn           butterfly/image_0040.jpg     -> Motorbikes
+  knn           butterfly/image_0028.jpg     -> watch
+  knn           butterfly/image_0045.jpg     -> Motorbikes
+  knn           butterfly/image_0020.jpg     -> airplanes
+  knn           butterfly/image_0052.jpg     -> watch
+  knn           butterfly/image_0012.jpg     -> airplanes
+  knn           butterfly/image_0056.jpg     -> bonsai
+  knn           butterfly/image_0033.jpg     -> watch
+  knn           butterfly/image_0007.jpg     -> watch

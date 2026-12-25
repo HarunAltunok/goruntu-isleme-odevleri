@@ -1,0 +1,4 @@
+egitim  matris (344, 2836) float32 (CV_32F), etiket (344,) int32 (CV_32S)
+test    matris (147, 2836) float32 (CV_32F), etiket (147,) int32 (CV_32S)
+boyutlar: renk 128, lbp 944, hog 1764
+resim başına ortalama süre: 3.0 ms

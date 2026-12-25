@@ -1,0 +1,5 @@
+knn çapraz doğrulama: k=1 %75.29, k=3 %74.71, k=5 %72.97
+knn            eğitim   0.00 sn | çapraz doğrulama %75.29 | k=1 | 4.39 MB
+svm_dogrusal   eğitim   0.17 sn | çapraz doğrulama %94.19 | C=2.5, destek vektörü 222 | 3.05 MB
+svm_rbf        eğitim   0.90 sn | çapraz doğrulama %93.03 | C=2.5, gamma=0.50625, destek vektörü 271 | 3.49 MB
+rtrees         eğitim   0.70 sn | çapraz doğrulama %93.60 | 300 ağaç | 0.37 MB

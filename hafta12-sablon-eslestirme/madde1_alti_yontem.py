@@ -3,20 +3,20 @@
 import cv2
 import numpy as np
 import matplotlib.pyplot as plt
-from sablon import YONTEMLER, oku, cevap_oku
+from sablon import YONTEMLER, oku, fikstur_cevabi
 
 resim = oku("resimler/fikstur_A.png")
 sablon = oku("resimler/sablon_parca.png")
-cevap = cevap_oku("resimler/fikstur_A_dogru_cevap.json")
+cepler = fikstur_cevabi("A")
 h, w = sablon.shape
 
 
 def dogru_mu(x, y):
     """Bulunan kutunun merkezi 'doğru' durumundaki bir cebin içinde mi?"""
     mx, my = x + w / 2, y + h / 2
-    for c in cevap["cepler"]:
+    for c in cepler:
         if c["x"] <= mx <= c["x"] + c["w"] and c["y"] <= my <= c["y"] + c["h"]:
-            return c["durum"] == "dogru", f"cep ({c['satir']},{c['sutun']}) {c['detay']}"
+            return c["durum"] == "dogru", f"cep ({c['satir']},{c['sutun']}) {c['durum']}"
     return False, "cep dışı"
 
 

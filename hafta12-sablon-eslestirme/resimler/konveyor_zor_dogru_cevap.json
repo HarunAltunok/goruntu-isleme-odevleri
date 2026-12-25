@@ -1,145 +1,99 @@
 {
  "video": "konveyor_zor.mp4",
- "kare_sayisi": 400,
- "fps": 25,
- "cizgi_x": 480,
- "dogru_sayi": 15,
- "tuzaklar": {
-  "kare_pul": 2,
-  "somun": 5
- },
+ "boyut": [
+  960,
+  540
+ ],
+ "fps": 30,
+ "kare_sayisi": 600,
+ "bant_hizi_px_kare": 6,
+ "sayim_cizgisi_x": 480,
+ "cizgiyi_gecen_hedef_parca": 14,
+ "cizgiyi_gecen_diger_parca": 7,
  "gecisler": [
   {
-   "id": 0,
-   "tur": "rondela",
-   "cizgi_karesi": 70,
-   "y": 131
+   "kare": 113,
+   "tur": "hedef"
   },
   {
-   "id": 1,
-   "tur": "rondela",
-   "cizgi_karesi": 89,
-   "y": 197
+   "kare": 125,
+   "tur": "hedef"
   },
   {
-   "id": 2,
-   "tur": "rondela",
-   "cizgi_karesi": 104,
-   "y": 172
+   "kare": 138,
+   "tur": "square"
   },
   {
-   "id": 3,
-   "tur": "kare_pul",
-   "cizgi_karesi": 119,
-   "y": 156
+   "kare": 164,
+   "tur": "hedef"
   },
   {
-   "id": 4,
-   "tur": "rondela",
-   "cizgi_karesi": 138,
-   "y": 163
+   "kare": 192,
+   "tur": "hedef"
   },
   {
-   "id": 5,
-   "tur": "rondela",
-   "cizgi_karesi": 156,
-   "y": 141
+   "kare": 209,
+   "tur": "hedef"
   },
   {
-   "id": 6,
-   "tur": "rondela",
-   "cizgi_karesi": 168,
-   "y": 171
+   "kare": 242,
+   "tur": "hedef"
   },
   {
-   "id": 7,
-   "tur": "somun",
-   "cizgi_karesi": 183,
-   "y": 167
+   "kare": 261,
+   "tur": "hedef"
   },
   {
-   "id": 8,
-   "tur": "rondela",
-   "cizgi_karesi": 200,
-   "y": 180
+   "kare": 292,
+   "tur": "hedef"
   },
   {
-   "id": 9,
-   "tur": "rondela",
-   "cizgi_karesi": 217,
-   "y": 169
+   "kare": 306,
+   "tur": "square"
   },
   {
-   "id": 10,
-   "tur": "somun",
-   "cizgi_karesi": 232,
-   "y": 129
+   "kare": 333,
+   "tur": "hex"
   },
   {
-   "id": 11,
-   "tur": "rondela",
-   "cizgi_karesi": 245,
-   "y": 123
+   "kare": 364,
+   "tur": "hedef"
   },
   {
-   "id": 12,
-   "tur": "somun",
-   "cizgi_karesi": 261,
-   "y": 199
+   "kare": 396,
+   "tur": "hedef"
   },
   {
-   "id": 13,
-   "tur": "rondela",
-   "cizgi_karesi": 275,
-   "y": 129
+   "kare": 412,
+   "tur": "hedef"
   },
   {
-   "id": 14,
-   "tur": "rondela",
-   "cizgi_karesi": 294,
-   "y": 166
+   "kare": 443,
+   "tur": "hedef"
   },
   {
-   "id": 15,
-   "tur": "somun",
-   "cizgi_karesi": 308,
-   "y": 143
+   "kare": 455,
+   "tur": "hex"
   },
   {
-   "id": 16,
-   "tur": "rondela",
-   "cizgi_karesi": 322,
-   "y": 160
+   "kare": 482,
+   "tur": "hedef"
   },
   {
-   "id": 17,
-   "tur": "rondela",
-   "cizgi_karesi": 337,
-   "y": 135
+   "kare": 507,
+   "tur": "square"
   },
   {
-   "id": 18,
-   "tur": "somun",
-   "cizgi_karesi": 355,
-   "y": 179
+   "kare": 523,
+   "tur": "square"
   },
   {
-   "id": 19,
-   "tur": "rondela",
-   "cizgi_karesi": 370,
-   "y": 159
+   "kare": 549,
+   "tur": "hex"
   },
   {
-   "id": 20,
-   "tur": "rondela",
-   "cizgi_karesi": 382,
-   "y": 194
-  },
-  {
-   "id": 21,
-   "tur": "kare_pul",
-   "cizgi_karesi": 394,
-   "y": 175
+   "kare": 573,
+   "tur": "hedef"
   }
  ]
 }

@@ -1,97 +1,91 @@
 {
  "video": "konveyor_kolay.mp4",
- "kare_sayisi": 400,
- "fps": 25,
- "cizgi_x": 480,
- "dogru_sayi": 14,
- "tuzaklar": {
-  "kare_pul": 0,
-  "somun": 0
- },
+ "boyut": [
+  960,
+  540
+ ],
+ "fps": 30,
+ "kare_sayisi": 600,
+ "bant_hizi_px_kare": 6,
+ "sayim_cizgisi_x": 480,
+ "cizgiyi_gecen_hedef_parca": 19,
+ "cizgiyi_gecen_diger_parca": 0,
  "gecisler": [
   {
-   "id": 0,
-   "tur": "rondela",
-   "cizgi_karesi": 92,
-   "y": 194
+   "kare": 115,
+   "tur": "hedef"
   },
   {
-   "id": 1,
-   "tur": "rondela",
-   "cizgi_karesi": 119,
-   "y": 224
+   "kare": 142,
+   "tur": "hedef"
   },
   {
-   "id": 2,
-   "tur": "rondela",
-   "cizgi_karesi": 143,
-   "y": 189
+   "kare": 177,
+   "tur": "hedef"
   },
   {
-   "id": 3,
-   "tur": "rondela",
-   "cizgi_karesi": 167,
-   "y": 235
+   "kare": 207,
+   "tur": "hedef"
   },
   {
-   "id": 4,
-   "tur": "rondela",
-   "cizgi_karesi": 194,
-   "y": 162
+   "kare": 241,
+   "tur": "hedef"
   },
   {
-   "id": 5,
-   "tur": "rondela",
-   "cizgi_karesi": 212,
-   "y": 225
+   "kare": 260,
+   "tur": "hedef"
   },
   {
-   "id": 6,
-   "tur": "rondela",
-   "cizgi_karesi": 233,
-   "y": 210
+   "kare": 284,
+   "tur": "hedef"
   },
   {
-   "id": 7,
-   "tur": "rondela",
-   "cizgi_karesi": 259,
-   "y": 171
+   "kare": 319,
+   "tur": "hedef"
   },
   {
-   "id": 8,
-   "tur": "rondela",
-   "cizgi_karesi": 279,
-   "y": 151
+   "kare": 344,
+   "tur": "hedef"
   },
   {
-   "id": 9,
-   "tur": "rondela",
-   "cizgi_karesi": 302,
-   "y": 137
+   "kare": 361,
+   "tur": "hedef"
   },
   {
-   "id": 10,
-   "tur": "rondela",
-   "cizgi_karesi": 320,
-   "y": 171
+   "kare": 394,
+   "tur": "hedef"
   },
   {
-   "id": 11,
-   "tur": "rondela",
-   "cizgi_karesi": 339,
-   "y": 165
+   "kare": 420,
+   "tur": "hedef"
   },
   {
-   "id": 12,
-   "tur": "rondela",
-   "cizgi_karesi": 359,
-   "y": 140
+   "kare": 439,
+   "tur": "hedef"
   },
   {
-   "id": 13,
-   "tur": "rondela",
-   "cizgi_karesi": 382,
-   "y": 157
+   "kare": 466,
+   "tur": "hedef"
+  },
+  {
+   "kare": 497,
+   "tur": "hedef"
+  },
+  {
+   "kare": 519,
+   "tur": "hedef"
+  },
+  {
+   "kare": 545,
+   "tur": "hedef"
+  },
+  {
+   "kare": 574,
+   "tur": "hedef"
+  },
+  {
+   "kare": 598,
+   "tur": "hedef"
   }
  ]
 }

@@ -1,15 +1,15 @@
-my_ssd (FFT + integral görüntü) ile doğrudan tanım arasındaki en büyük fark: 1.49e-07
+my_ssd (FFT + integral görüntü) ile doğrudan tanım arasındaki en büyük fark: 2.38e-07
 
                          en büyük fark   bağıl fark       kendi     OpenCV    oran
-SSD / TM_SQDIFF                   4.00      4.9e-08      14.3ms      4.0ms    3.6x
-NCC / TM_CCOEFF_NORMED        8.17e-05                   20.3ms      3.4ms    6.0x
+SSD / TM_SQDIFF                   1.00      4.3e-08      16.8ms      3.3ms    5.1x
+NCC / TM_CCOEFF_NORMED        4.67e-05                   20.7ms      3.1ms    6.6x
 En iyi konum aynı mı? SSD: True, NCC: True
-(Karşılaştırma: SSD'nin kayan pencereyle doğrudan hesabı tüm görüntüde tahminen 4127 ms; 200x300 parçada 206 ms ölçüldü)
+(Karşılaştırma: SSD'nin kayan pencereyle doğrudan hesabı tüm görüntüde tahminen 1863 ms; 200x300 parçada 183 ms ölçüldü)
 
 fikstur_B (eğimli ışık): her cepteki en iyi skor, cep sütunu soldan (karanlık) sağa (parlak)
-  SSD: doğru parçaların sütun ortalaması (sol->sağ): 2.89e+07, 1.44e+07, 5.42e+06, 2.08e+06, 4.4e+06, 1.06e+07
-       en kötü doğru parça 2.98e+07, en iyi doğru olmayan cep 1.13e+07 -> tek eşikle ayrılabilir: HAYIR
-       en iyi konum (x=492, y=494)
-  NCC: doğru parçaların sütun ortalaması (sol->sağ): 0.976, 0.972, 0.968, 0.967, 0.971, 0.994
-       en kötü doğru parça 0.949, en iyi doğru olmayan cep 0.91 -> tek eşikle ayrılabilir: EVET
-       en iyi konum (x=644, y=73)
+  SSD: doğru parçaların sütun ortalaması (sol->sağ): 1.81e+07, 1.02e+07, 5.23e+06, 2.84e+06, 1.84e+06, 2.95e+06
+       en kötü doğru parça 2.11e+07, en iyi doğru olmayan cep 4.9e+06 -> tek eşikle ayrılabilir: HAYIR
+       en iyi konum (x=506, y=286)
+  NCC: doğru parçaların sütun ortalaması (sol->sağ): 0.935, 0.946, 0.952, 0.957, 0.957, 0.955
+       en kötü doğru parça 0.931, en iyi doğru olmayan cep 0.879 -> tek eşikle ayrılabilir: EVET
+       en iyi konum (x=506, y=286)

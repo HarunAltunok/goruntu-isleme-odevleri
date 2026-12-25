@@ -4,18 +4,18 @@
 import json
 import cv2
 import matplotlib.pyplot as plt
-from sablon import (oku, cevap_oku, tespit_et, dondurulmus_sablonlar, cep_olcumleri, cep_sinifla)
+from sablon import (oku, fikstur_cevabi, tespit_et, dondurulmus_sablonlar, cep_olcumleri, cep_sinifla)
 
 sablon = oku("resimler/sablon_parca.png")
 donmus = dondurulmus_sablonlar(sablon)
 h, w = sablon.shape
-RENK = {"dogru": (0, 200, 0), "bos": (150, 150, 150), "ters/egik": (255, 140, 0), "kusurlu": (220, 0, 0)}
+RENK = {"dogru": (0, 200, 0), "bos": (0, 200, 255), "ters/egik": (255, 140, 0), "kusurlu": (220, 0, 0)}
 
 satirlar = []
 fig, eksen = plt.subplots(2, 2, figsize=(22, 16))
 for i, ad in enumerate("AB"):
     resim = oku(f"resimler/fikstur_{ad}.png")
-    cevap = cevap_oku(f"resimler/fikstur_{ad}_dogru_cevap.json")
+    cepler = fikstur_cevabi(ad)
     skor = cv2.matchTemplate(resim, sablon, cv2.TM_CCOEFF_NORMED)
 
     for j, esik in enumerate((0.6, 0.8)):
@@ -23,17 +23,18 @@ for i, ad in enumerate("AB"):
         # Her tespiti bulunduğu cebe ata
         cep_tespit = {}
         for x, y, _, _, s in tespitler:
-            for c in cevap["cepler"]:
+            for c in cepler:
                 if c["x"] <= x + w / 2 <= c["x"] + c["w"] and c["y"] <= y + h / 2 <= c["y"] + c["h"]:
                     cep_tespit[(c["satir"], c["sutun"])] = s
-        # Cep sınıflama: tespit + döndürülmüş şablon + boşluk ölçüsü
+        # Cep sınıflama: bütün açılarda en iyi skor ve o skorun açısı
         rapor = []
-        for c in cevap["cepler"]:
-            duz, don, kontrast = cep_olcumleri(resim, sablon, c, skor, donmus)
-            tahmin = cep_sinifla(duz, don, kontrast)
+        for c in cepler:
+            duz, en_iyi, aci = cep_olcumleri(resim, c, donmus)
+            tahmin = cep_sinifla(en_iyi, aci)
             rapor.append({"satir": c["satir"], "sutun": c["sutun"], "tahmin": tahmin, "dogru_cevap": c["durum"],
                           "esik_ustu_tespit": (c["satir"], c["sutun"]) in cep_tespit,
-                          "ncc": round(duz, 3), "donuk_ncc": round(don, 3)})
+                          "ncc": round(duz, 3), "en_iyi_ncc": round(en_iyi, 3),
+                          "bulunan_aci": aci, "gercek_aci": c["aci"]})
         dogru_sayisi = sum(r["tahmin"] == r["dogru_cevap"] for r in rapor)
         # Yalnızca eşiğe güvenilseydi: "eşik üstü tespit varsa doğru parça var" kabulü
         sadece_esik = sum((r["esik_ustu_tespit"]) == (r["dogru_cevap"] == "dogru") for r in rapor)
@@ -50,7 +51,7 @@ for i, ad in enumerate("AB"):
             json.dump(rapor, f, ensure_ascii=False, indent=1)
 
         renkli = cv2.cvtColor(resim, cv2.COLOR_GRAY2BGR)
-        for r, c in zip(rapor, cevap["cepler"]):
+        for r, c in zip(rapor, cepler):
             cv2.rectangle(renkli, (c["x"], c["y"]), (c["x"] + c["w"], c["y"] + c["h"]), RENK[r["tahmin"]], 4)
             cv2.putText(renkli, r["tahmin"], (c["x"] + 3, c["y"] + c["h"] + 16), 0, 0.5, RENK[r["tahmin"]], 2)
             if r["tahmin"] != r["dogru_cevap"]:

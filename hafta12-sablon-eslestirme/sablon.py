@@ -20,6 +20,23 @@ def cevap_oku(yol):
         return json.load(f)
 
 
+CEP = 68                                      # cebin yaklaşık çapı (şablon boyutu kadar)
+
+
+def fikstur_cevabi(ad):
+    """Doğru cevap dosyasındaki merkezlerden cep kutularını ve durumları çıkarır.
+    Dosyada eğik takılan parçalar "dolu" + "aci_derece" olarak yazılı; burada ters/egik sayılır."""
+    cepler = []
+    for c in cevap_oku(f"resimler/fikstur_{ad}_dogru_cevap.json")["cepler"]:
+        mx, my = c["merkez_xy"]
+        durum = c["durum"]
+        if durum == "dolu":
+            durum = "ters/egik" if c.get("aci_derece", 0) else "dogru"
+        cepler.append({"satir": c["satir"], "sutun": c["sutun"], "x": mx - CEP // 2, "y": my - CEP // 2,
+                       "w": CEP, "h": CEP, "durum": durum, "aci": c.get("aci_derece", 0)})
+    return cepler
+
+
 # ------------------------------------------------------------------ kendi eşleştirmem
 def _pencere_toplami(x, h, w):
     """Her (y, x) için x[y:y+h, x:x+w] toplamı (integral görüntü ile, 'valid' boyutta)."""
@@ -83,43 +100,33 @@ def tespit_et(skor, sablon_boyutu, esik, nms_esik=0.3):
 
 
 # ------------------------------------------------------------------ cep sınıflama
-def dondurulmus_sablonlar(sablon, acilar=(180, -20, -15, 15, 20)):
+def dondurulmus_sablonlar(sablon, adim=2):
+    """Şablonun -180..178 derece arası döndürülmüş halleri: [(açı, şablon)]"""
     h, w = sablon.shape
     sonuc = []
-    for a in acilar:
-        R = cv2.getRotationMatrix2D((w / 2, h / 2), a, 1.0)
+    for a in range(-180, 180, adim):
+        R = cv2.getRotationMatrix2D(((w - 1) / 2, (h - 1) / 2), a, 1.0)
         sonuc.append((a, cv2.warpAffine(sablon, R, (w, h), borderMode=cv2.BORDER_REPLICATE)))
     return sonuc
 
 
-def cep_olcumleri(resim, sablon, cep, skor_haritasi, donmus):
-    """Bir cep için: düz şablonla en yüksek NCC, döndürülmüş şablonlarla en yüksek NCC ve
-    cepte parça olup olmadığını gösteren parlaklık ölçüsü."""
-    h, w = sablon.shape
-    x0, y0, cw, ch = cep["x"], cep["y"], cep["w"], cep["h"]
-    # şablonun sol üst köşesinin cebin içinde gezebileceği bölge (birkaç piksel payla)
-    ya, yb = max(y0 - 6, 0), min(y0 + ch - h + 6, skor_haritasi.shape[0] - 1)
-    xa, xb = max(x0 - 6, 0), min(x0 + cw - w + 6, skor_haritasi.shape[1] - 1)
-    duz = float(skor_haritasi[ya:yb + 1, xa:xb + 1].max())
-    bolge = resim[max(y0 - 4, 0):y0 + ch + 4, max(x0 - 4, 0):x0 + cw + 4]
-    don = max(float(cv2.matchTemplate(bolge, t, cv2.TM_CCOEFF_NORMED).max()) for _, t in donmus)
-    ic = resim[y0 + 6:y0 + ch - 6, x0 + 6:x0 + cw - 6].astype(np.float32)
-    kontrast = float(np.percentile(ic, 95) - np.percentile(ic, 50))   # parça varsa parlak pikseller
-    return duz, don, kontrast
+def cep_olcumleri(resim, cep, donmus, pay=8):
+    """Bir cep için: düz şablonla NCC, bütün açılar içindeki en yüksek NCC ve o açı."""
+    bolge = resim[cep["y"] - pay:cep["y"] + cep["h"] + pay, cep["x"] - pay:cep["x"] + cep["w"] + pay]
+    skorlar = {a: float(cv2.matchTemplate(bolge, t, cv2.TM_CCOEFF_NORMED).max()) for a, t in donmus}
+    aci = max(skorlar, key=skorlar.get)
+    return skorlar[0], skorlar[aci], aci
 
 
 # Sınıflama eşikleri (fikstür A ve B'deki cep ölçümlerinden):
-#   boş cep kontrastı 6-8, parçalı cep en az 42      -> BOS_KONTRAST = 20
-#   doğru parça düz NCC >= 0.949, kusurlu 0.82-0.91  -> DOGRU_ESIK = 0.93
-#   ters/eğik: döndürülmüş şablon > düz şablon ve >= 0.85
-BOS_KONTRAST, DOGRU_ESIK, DONUK_ESIK = 20, 0.93, 0.85
+#   boş cep en iyi NCC <= 0.08, kusurlu 0.68, sağlam parça >= 0.93
+#   doğru takılan parçada bulunan açı en fazla 2 derece, en az eğik parça 6 derece
+BOS_ESIK, SAGLAM_ESIK, ACI_ESIK = 0.3, 0.85, 4
 
 
-def cep_sinifla(duz, don, kontrast):
-    if kontrast < BOS_KONTRAST:
+def cep_sinifla(en_iyi, aci):
+    if en_iyi < BOS_ESIK:
         return "bos"
-    if don > duz and don >= DONUK_ESIK:
-        return "ters/egik"
-    if duz >= DOGRU_ESIK:
-        return "dogru"
-    return "kusurlu"
+    if en_iyi < SAGLAM_ESIK:
+        return "kusurlu"
+    return "ters/egik" if abs(aci) >= ACI_ESIK else "dogru"

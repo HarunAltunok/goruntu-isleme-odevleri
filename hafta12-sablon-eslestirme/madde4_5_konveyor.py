@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from sablon import oku, cevap_oku, tespit_et
 
 CIZGI_X = 480
-ESIK = 0.7                                    # Madde 4'te kullanılan eşik
+ESIK = 0.8                                    # Madde 4'te kullanılan eşik (Madde 5 taramasından)
 ESIKLER = [round(e, 2) for e in np.arange(0.5, 0.91, 0.05)]
 
 
@@ -74,7 +74,7 @@ def videoyu_isle(video, sablon, esikler, kaydet=None, gosterilen_esik=None):
             cv2.rectangle(cikti, (8, 8), (300, 52), (0, 0, 0), -1)
             cv2.putText(cikti, f"SAYI: {sayaclar[e].sayi}", (16, 42), 0, 1.1, (0, 255, 255), 3)
             if yazici is None:
-                yazici = cv2.VideoWriter(kaydet, cv2.VideoWriter_fourcc(*"mp4v"), 25, cikti.shape[1::-1])
+                yazici = cv2.VideoWriter(kaydet, cv2.VideoWriter_fourcc(*"mp4v"), kaynak.get(cv2.CAP_PROP_FPS), cikti.shape[1::-1])
             yazici.write(cikti)
         kare += 1
     kaynak.release()
@@ -83,9 +83,25 @@ def videoyu_isle(video, sablon, esikler, kaydet=None, gosterilen_esik=None):
     return sayaclar, np.array(en_yuksek_skor)
 
 
+TUR = {"hedef": "hedef", "square": "kare_pul", "hex": "somun"}       # dosyadaki adlar -> rapordaki adlar
+
+
+def video_cevabi(ad):
+    """Geçiş listesi + kare kutuları dosyasından geçiş anındaki y konumu."""
+    cevap = cevap_oku(f"resimler/konveyor_{ad}_dogru_cevap.json")
+    kareler = cevap_oku(f"resimler/konveyor_{ad}_kare_kutulari.json")["kareler"]
+    gecisler = []
+    for i, g in enumerate(cevap["gecisler"]):
+        nesneler = [n for n in kareler[g["kare"]] if n["tur"] == g["tur"]]
+        yakin = min(nesneler, key=lambda n: abs(n["merkez_xy"][0] - CIZGI_X))
+        gecisler.append({"id": i, "tur": TUR[g["tur"]], "cizgi_karesi": g["kare"], "y": yakin["merkez_xy"][1]})
+    tuzaklar = {t: sum(g["tur"] == t for g in gecisler) for t in ("kare_pul", "somun")}
+    return {"dogru_sayi": cevap["cizgiyi_gecen_hedef_parca"], "tuzaklar": tuzaklar, "gecisler": gecisler}
+
+
 def olaylari_eslestir(olaylar, cevap):
     """Sayılan her olay hangi gerçek nesneydi? (aynı kare ±3 ve y ±20 içindeki geçiş)"""
-    turler = {"rondela": 0, "kare_pul": 0, "somun": 0, "hayalet": 0}
+    turler = {"hedef": 0, "kare_pul": 0, "somun": 0, "hayalet": 0}
     kullanilan = set()
     for k, y in olaylar:
         aday = [g for g in cevap["gecisler"] if g["id"] not in kullanilan
@@ -100,48 +116,48 @@ def olaylari_eslestir(olaylar, cevap):
 
 
 sablon = oku("resimler/sablon_konveyor.png")
-satirlar = ["MADDE 4 - sayım (TM_CCOEFF_NORMED, eşik 0.7, NMS 0.2)"]
+satirlar = [f"MADDE 4 - sayım (TM_CCOEFF_NORMED, eşik {ESIK}, NMS 0.2)"]
 for ad in ("kolay", "zor"):
-    cevap = cevap_oku(f"resimler/konveyor_{ad}_dogru_cevap.json")
+    cevap = video_cevabi(ad)
     sayaclar, maks = videoyu_isle(f"resimler/konveyor_{ad}.mp4", sablon, ESIKLER if ad == "zor" else [ESIK],
                                   kaydet=f"outputs/konveyor_{ad}_sayim.mp4", gosterilen_esik=ESIK)
     s = sayaclar[ESIK]
     t = olaylari_eslestir(s.olaylar, cevap)
-    satirlar.append(f"  {ad:<6}: sayılan {s.sayi}, doğru cevap {cevap['dogru_sayi']} rondela "
+    satirlar.append(f"  {ad:<6}: sayılan {s.sayi}, doğru cevap {cevap['dogru_sayi']} hedef "
                     f"(tuzak: {cevap['tuzaklar']}) -> sayılanların dağılımı {t}")
     if ad == "zor":
         zor_sayaclar, zor_cevap = sayaclar, cevap
 
 # ------------------------------------------------------------------ MADDE 5: eşik taraması
 satirlar += ["", "MADDE 5 - zor video, eşik taraması",
-             f"{'eşik':>6}{'sayılan':>9}{'rondela':>10}{'kare pul':>10}{'somun':>8}{'hayalet':>9}   (doğru: "
-             f"{zor_cevap['dogru_sayi']} rondela, tuzak {zor_cevap['tuzaklar']})"]
+             f"{'eşik':>6}{'sayılan':>9}{'hedef':>10}{'kare pul':>10}{'somun':>8}{'hayalet':>9}   (doğru: "
+             f"{zor_cevap['dogru_sayi']} hedef, tuzak {zor_cevap['tuzaklar']})"]
 tablo = []
 for e in ESIKLER:
     t = olaylari_eslestir(zor_sayaclar[e].olaylar, zor_cevap)
     tablo.append((e, zor_sayaclar[e].sayi, t))
-    satirlar.append(f"{e:6.2f}{zor_sayaclar[e].sayi:9d}{t['rondela']:10d}{t['kare_pul']:10d}{t['somun']:8d}{t['hayalet']:9d}")
-kacma = next((e for e, _, t in tablo if t["rondela"] < zor_cevap["dogru_sayi"]), None)
+    satirlar.append(f"{e:6.2f}{zor_sayaclar[e].sayi:9d}{t['hedef']:10d}{t['kare_pul']:10d}{t['somun']:8d}{t['hayalet']:9d}")
+kacma = next((e for e, _, t in tablo if t["hedef"] < zor_cevap["dogru_sayi"]), None)
 tuzak = max((e for e, _, t in tablo if t["kare_pul"] + t["somun"] > 0), default=None)
-satirlar += [f"Rondelaların kaçmaya başladığı ilk eşik: {kacma}",
+satirlar += [f"Hedef parçaların kaçmaya başladığı ilk eşik: {kacma}",
              f"Kare pul / somunun hâlâ sayıldığı en yüksek eşik: {tuzak}"]
 
 # Fikstür şablonu videoda
 fikstur_sablon = oku("resimler/sablon_parca.png")
-fs, fmaks = videoyu_isle("resimler/konveyor_kolay.mp4", fikstur_sablon, [0.5, 0.6, 0.7])
-_, kmaks = videoyu_isle("resimler/konveyor_kolay.mp4", sablon, [0.7])
+fs, fmaks = videoyu_isle("resimler/konveyor_kolay.mp4", fikstur_sablon, [0.5, 0.6, 0.7, 0.75, 0.8])
+_, kmaks = videoyu_isle("resimler/konveyor_kolay.mp4", sablon, [ESIK])
 satirlar += ["", "Fikstür şablonu (sablon_parca.png) kolay videoda:",
              f"  karelerdeki en yüksek NCC: ortalama {fmaks.mean():.3f}, en fazla {fmaks.max():.3f}"
              f"  (sahneden kırpılmış şablonla: ortalama {kmaks.mean():.3f})",
-             "  sayım: " + ", ".join(f"eşik {e}: {fs[e].sayi}" for e in (0.5, 0.6, 0.7))]
+             "  sayım: " + ", ".join(f"eşik {e}: {fs[e].sayi}" for e in (0.5, 0.6, 0.7, 0.75, 0.8))]
 print("\n".join(satirlar))
 with open("outputs/madde4_5_sonuclar.txt", "w") as f:
     f.write("\n".join(satirlar) + "\n")
 
 fig, eksen = plt.subplots(1, 2, figsize=(16, 5))
-eksen[0].plot(ESIKLER, [t["rondela"] for _, _, t in tablo], "o-", label="sayılan rondela")
+eksen[0].plot(ESIKLER, [t["hedef"] for _, _, t in tablo], "o-", label="sayılan hedef parça")
 eksen[0].plot(ESIKLER, [t["kare_pul"] + t["somun"] for _, _, t in tablo], "s-", label="sayılan tuzak (kare pul + somun)")
-eksen[0].axhline(zor_cevap["dogru_sayi"], color="g", ls="--", label=f"doğru: {zor_cevap['dogru_sayi']} rondela")
+eksen[0].axhline(zor_cevap["dogru_sayi"], color="g", ls="--", label=f"doğru: {zor_cevap['dogru_sayi']} hedef")
 eksen[0].set_xlabel("eşik"); eksen[0].set_ylabel("sayı"); eksen[0].legend(); eksen[0].grid(alpha=0.3)
 eksen[0].set_title("Zor video: eşiğe göre sayım")
 eksen[1].hist(kmaks, bins=30, alpha=0.7, label="sahneden kırpılmış şablon")

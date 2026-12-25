@@ -8,17 +8,7 @@
 | 4 – Videoda parça sayımı (x = 480 çizgisi) | [madde4_5_konveyor.py](madde4_5_konveyor.py) |
 | 5 – Eşik taraması ve şablon seçimi | [madde4_5_konveyor.py](madde4_5_konveyor.py) |
 
-> **Veri hakkında:** Dersin paylaştığı `fikstur_A.png`, `fikstur_B.png`, `sablon_parca.png`,
-> `konveyor_kolay.mp4`, `konveyor_zor.mp4`, `sablon_konveyor.png` ve `*_dogru_cevap.json`
-> dosyaları elimde olmadığı için ödev metnindeki senaryoyu birebir kuran aynı isimli dosyalar
-> [veri_uret.py](veri_uret.py) ile üretildi:
-> - **Fikstürler:** 4×6 cepli fikstür; boş, ters/eğik ve kusurlu (deliği eksik, köşesi kırık) cepler var.
->   B'de soldan sağa eğimli ışık, ikisinde de parlak bir etiket var.
-> - **Konveyör videoları:** Rondelalar soldan sağa akıyor. Zor videoda ayrıca kare pul ve somun
->   tuzakları, ışık titremesi, gürültü, hareket bulanıklığı ve boyut değişimi var.
->
-> Analiz betikleri yalnızca dosya adlarını kullanıyor. Orijinal dosyalar `resimler/` klasörüne
-> konup betikler tekrar çalıştırılırsa sonuçlar onlarla üretilir.
+Veri: dersin paylaştığı `template_matching_veri_seti` ([resimler/](resimler/)).
 
 ---
 
@@ -28,22 +18,31 @@
 
 | Yöntem | En iyi konum | Sonuç |
 |---|---|---|
-| TM_SQDIFF (min) | (42, 72) | doğru – cep (0,0) |
-| TM_SQDIFF_NORMED (min) | (42, 72) | doğru |
-| **TM_CCORR (max)** | (346, 348) | **yanlış – cep (2,2), deliği eksik kusurlu parça** |
-| TM_CCORR_NORMED (max) | (42, 72) | doğru |
-| TM_CCOEFF (max) | (42, 72) | doğru |
-| TM_CCOEFF_NORMED (max) | (42, 72) | doğru |
+| TM_SQDIFF (min) | (66, 396) | doğru – cep (3,0) |
+| TM_SQDIFF_NORMED (min) | (66, 396) | doğru – cep (3,0) |
+| TM_CCORR (max) | (396, 176) | doğru – cep (1,3), **ama güvenilir değil** |
+| TM_CCORR_NORMED (max) | (66, 286) | doğru – cep (2,0) |
+| TM_CCOEFF (max) | (176, 176) | doğru – cep (1,1) |
+| TM_CCOEFF_NORMED (max) | (66, 396) | doğru – cep (3,0) |
 
-**Neden TM_CCORR yanıldı?** Normalize edilmemiş korelasyon `Σ I·T` yalnızca benzerliği değil
-**parlaklığı** da ölçüyor; parlak bölgeler şablona benzemese de büyük skor alıyor. Deliği eksik
-kusurlu parçada büyük delik yerine parlak metal var, yani bu parça şablondan daha "parlak". Bu yüzden
-TM_CCORR en yüksek skoru ona verdi. Parlak etiket de aynı etkiyi gösteriyor: şablona hiç
-benzemediği halde etikete değen konumların skoru en yüksek skorun %96.6'sı, gerçek doğru parçanın
-skoru ise %98.5'i. Yani TM_CCORR'da etiket ile doğru parça neredeyse ayırt edilemiyor.
+Fikstürde 20 aynı doğru parça olduğu için yöntemlerin farklı cepleri seçmesi hata değil.
 
-**Diğerleri neden doğru?**
-- SQDIFF farkın karesini ölçüyor; şablon bu fikstürden kırpıldığı için tam eşleşmede fark sıfır.
+**Bu görüntüde hiçbir yöntem yanılmadı, ama TM_CCORR kıl payı doğru.** Normalize edilmemiş
+korelasyon `Σ I·T` benzerlikle birlikte **parlaklığı** da ölçüyor. En yüksek skora oranla:
+
+| Konum | TM_CCORR skoru / en yüksek skor |
+|---|---|
+| Doğru parçalar | 0.997 – 1.000 |
+| Ceplerin dışı (boş metal plaka) | **0.978'e kadar** |
+| 90° dönük parça, cep (1,2) | 0.941 |
+| Boş cepler | 0.63 |
+
+Yani parçasız düz metal, dönük takılmış gerçek parçadan daha yüksek skor alıyor. Skor haritasının
+neredeyse tamamen kırmızı olması da bundan. Aydınlatma biraz değişse ya da sahnede parlak bir bölge
+olsa TM_CCORR yanılır.
+
+**Diğerleri neden güvenilir?**
+- SQDIFF farkın karesini ölçüyor; parçalar şablonla neredeyse aynı olduğu için fark sıfıra yakın.
 - CCOEFF ortalamayı çıkararak parlaklık etkisini kaldırıyor.
 - `_NORMED` sürümleri yerel enerjiye bölerek parlaklığı normalize ediyor.
 
@@ -51,43 +50,41 @@ Dikkat: SQDIFF yöntemlerinde en iyi eşleşme **en küçük**, diğerlerinde **
 
 ## Madde 2 – Fikstür doluluk kontrolü
 
-Yöntem:
-1. TM_CCOEFF_NORMED skor haritası hesaplanıyor.
-2. Eşik uygulanıp `cv2.dnn.NMSBoxes` ile tekrar eden kutular eleniyor.
-3. Her tespit, merkezinin düştüğü cebe atanıyor.
+1. TM_CCOEFF_NORMED skor haritasına eşik uygulanıp `cv2.dnn.NMSBoxes` ile tekrar eden kutular eleniyor.
+2. Her tespit, merkezinin düştüğü cebe atanıyor.
+3. Her cepte şablon 2° adımla bütün açılarda deneniyor; en iyi skor ve açısı alınıyor.
 
-Her cep üç ölçüyle sınıflandırılıyor ([sablon.py](sablon.py) içinde `cep_sinifla`):
-- **Kontrast** (cep içi parlak piksel farkı) < 20 → **boş**. Boş ceplerde 6–8, dolu ceplerde en az 42 ölçüldü.
-- **180°, ±15° ve ±20° döndürülmüş şablonlarla NCC**, düz şablondan yüksek ve ≥ 0.85 → **ters/eğik**.
-  Ters parçalar 0.97, eğikler 0.95 civarında.
-- **Düz NCC** ≥ 0.93 → **doğru**. Doğru parçalar ≥ 0.949, kusurlular 0.82–0.91 arasında.
-- Kalan durum → **kusurlu**.
+Sınıflama ([sablon.py](sablon.py), `cep_sinifla`):
+
+| Koşul | Karar | Ölçülen değerler |
+|---|---|---|
+| en iyi NCC < 0.30 | boş | boş cepler en fazla 0.08 |
+| en iyi NCC < 0.85 | kusurlu | merkez deliği olmayan parça 0.68 |
+| bulunan açı ≥ 4° | ters/eğik | gerçek 6°, 35°, 90° → bulunan 6°, 34°, 90° |
+| diğer | doğru | en iyi NCC ≥ 0.93, bulunan açı en fazla 2° |
+
+Doğru cevap dosyasında eğik parçalar `dolu` + `aci_derece` olarak yazılı; bunlar ters/eğik sayıldı.
+Eşikler bu iki fikstürün ölçümlerine bakılarak seçildi; başka görüntülerde yeniden kontrol edilmeli.
 
 ![](outputs/madde2_doluluk.png)
 
 | | Eşik 0.6 | Eşik 0.8 |
 |---|---|---|
-| fikstur_A tespit sayısı | 23 | 21 |
-| fikstur_B tespit sayısı | 20 | 18 |
+| fikstur_A tespit sayısı | 20 | 20 |
+| fikstur_B tespit sayısı | 19 | 18 |
 | Sınıflama (A ve B) | **24/24, 24/24** | **24/24, 24/24** |
-| B'de "tespit = doğru parça" kabul edilirse | 20/24 | 22/24 |
+| B'de "tespit = doğru parça" kabul edilirse | 22/24 | 23/24 |
 
 Cep bazlı raporlar: `outputs/madde2_fikstur_{A,B}_esik{0.6,0.8}_rapor.json`.
 
 **0.6 ve 0.8 eşiklerinin fikstur_B'deki farkı:**
-- **0.6:** İki **ters** parça (NCC 0.75) ve iki **kusurlu** parça (0.82 ve 0.91) eşiği geçiyor. Yalnız
-  eşiğe güvenilseydi bu 4 sorunlu cep "doğru parça var" diye geçerdi.
-- **0.8:** Ters parçalar eleniyor, ama kusurlu parçalar (0.82, 0.91) hâlâ geçiyor. Bu parçalar
-  şablona çok benziyor; tek farkları eksik bir delik ya da kırık bir köşe.
-- **Eğik parçalar** (0.59) iki eşikte de tespit edilmiyor, ama 0.6'nın hemen altında. Eşik biraz
-  düşse onlar da "parça var" sayılırdı.
-- Doğru parçaların hepsi 0.95'in üstünde olduğu için iki eşikte de hiçbiri kaçmıyor. Normalize
-  korelasyon sayesinde eğimli ışık bunu bozmuyor (Madde 3).
+- **0.6:** Merkez deliği olmayan **kusurlu** parça (3,4) 0.68 skorla eşiği geçiyor ve sağlam sanılıyor.
+- **0.8:** Kusurlu parça eleniyor. 17 doğru parçanın hepsi 0.93'ün üstünde olduğu için hiçbiri kaçmıyor.
+- **6° eğik** parça (0,3) 0.88 skorla **iki eşikte de** doğru parça sanılıyor.
+- 35° eğik parça (0.49) iki eşikte de tespit edilmiyor.
 
-**Sonuç:** Eşik "parça var mı" sorusuna cevap verir, "parça doğru mu" sorusuna değil. Düşük eşik
-sorunlu parçaları kabul eder; yüksek eşik eğik ve ters parçaları reddeder ama kusurluları ayıramaz.
-Doğru bir kalite kontrol için eşikle birlikte döndürülmüş şablonlar ve daha sıkı bir "doğru parça"
-eşiği (burada 0.93) gerekiyor.
+**Sonuç:** 0.8 bu fikstür için daha iyi, ama eşik tek başına küçük açı hatasını yakalayamıyor. Bunun
+için parçanın açısını da ölçmek gerekiyor.
 
 ## Madde 3 – Kendi `my_ssd` ve `my_ncc` fonksiyonlarım
 
@@ -99,91 +96,81 @@ eşiği (burada 0.93) gerekiyor.
 
 | | En büyük fark | Kendi | OpenCV | Oran |
 |---|---|---|---|---|
-| my_ssd / TM_SQDIFF | 4.0 (bağıl 5·10⁻⁸) | 14.3 ms | 4.0 ms | 3.6x |
-| my_ncc / TM_CCOEFF_NORMED | 8·10⁻⁵ | 20.3 ms | 3.4 ms | 6.0x |
+| my_ssd / TM_SQDIFF | 1.0 (bağıl 4·10⁻⁸) | 16.8 ms | 3.3 ms | 5.1x |
+| my_ncc / TM_CCOEFF_NORMED | 5·10⁻⁵ | 20.7 ms | 3.1 ms | 6.6x |
 
-- İki fonksiyonun en iyi konumu da OpenCV ile aynı. Farklar float yuvarlamasından geliyor.
-- `my_ssd`, kayan pencereyle doğrudan tanımla da doğrulandı (fark 1.5·10⁻⁷).
-- Doğrudan hesap tüm görüntüde tahminen **4.1 saniye** sürüyor. FFT ile 290 kat hızlanıyor.
-  OpenCV de büyük şablonlarda FFT (DFT) kullanıyor.
+- Süreler 5 çalıştırmanın ortalaması. İki fonksiyonun en iyi konumu da OpenCV ile aynı; farklar float
+  yuvarlamasından geliyor.
+- `my_ssd`, kayan pencereyle doğrudan tanımla da doğrulandı (fark 2.4·10⁻⁷).
+- Doğrudan hesap tüm görüntüde tahminen **1.9 saniye** sürüyor; FFT ile yaklaşık 110 kat hızlanıyor.
 
 **Eğimli ışıkta (fikstur_B) hangisi dayanıklı?**
 
 ![](outputs/madde3_egimli_isik.png)
 
-| Doğru parçaların skoru, sütun sütun (sol = karanlık → sağ = parlak) | | | | | | | Tek eşikle ayrılabilir mi? |
+| Doğru parçaların ortalama skoru (sol = karanlık → sağ = parlak) | | | | | | | Tek eşikle ayrılabilir mi? |
 |---|---|---|---|---|---|---|---|
-| SSD | 2.9·10⁷ | 1.4·10⁷ | 5.4·10⁶ | 2.1·10⁶ | 4.4·10⁶ | 1.1·10⁷ | **hayır** |
-| NCC | 0.976 | 0.972 | 0.968 | 0.967 | 0.971 | 0.994 | **evet** (doğru ≥ 0.949 > diğer ≤ 0.91) |
+| SSD | 1.8·10⁷ | 1.0·10⁷ | 5.2·10⁶ | 2.8·10⁶ | 1.8·10⁶ | 3.0·10⁶ | **hayır** |
+| NCC | 0.935 | 0.946 | 0.952 | 0.957 | 0.957 | 0.955 | **evet** (doğru ≥ 0.931 > diğer ≤ 0.879) |
 
-- **SSD dayanıksız.** Şablon normal ışıkta kırpıldı. Karanlık sol taraftaki parçaların pikselleri
-  şablondan 0.55 kat, parlak sağ taraftakiler 1.3 kat farklı. SSD piksel farklarını doğrudan
-  topladığı için skor 14 kat değişiyor. En kötü doğru parça (2.98·10⁷) en iyi doğru olmayan
-  cepten (1.13·10⁷) daha kötü skor alıyor; tek eşikle ayırmak imkânsız.
-- **NCC dayanıklı.** Ortalamayı çıkarıp standart sapmaya böldüğü için yerel olarak
-  `I' = a·I + b` biçimindeki her parlaklık/kontrast değişimine karşı değişmez. Eğimli ışık
-  pencere içinde neredeyse sabit bir çarpan olduğu için NCC her sütunda 0.97 civarında kalıyor.
+- **SSD dayanıksız.** Piksel farklarını doğrudan topladığı için karanlık sol sütundaki sağlam parçalar
+  yaklaşık 10 kat daha kötü skor alıyor. En kötü doğru parça (2.1·10⁷), doğru olmayan en iyi cepten
+  (4.9·10⁶) daha kötü; tek eşikle ayırmak imkânsız.
+- **NCC dayanıklı.** Ortalamayı çıkarıp standart sapmaya böldüğü için `I' = a·I + b` biçimindeki
+  parlaklık/kontrast değişiminden etkilenmiyor. Eğimli ışık pencere içinde neredeyse sabit bir çarpan
+  olduğundan skor her sütunda 0.93–0.96 arasında kalıyor. Soldaki küçük düşüş, karanlıkta gürültünün
+  sinyale göre daha büyük olmasıyla uyumlu.
 
 ## Madde 4 – Videoda parça sayımı
 
-[madde4_5_konveyor.py](madde4_5_konveyor.py):
-1. Her karede TM_CCOEFF_NORMED, eşik 0.7 ve NMS ile rondelalar bulunuyor.
-2. Basit bir izleyici her tespiti bir önceki karedeki en yakın iza bağlıyor (beklenen yatay kayma
-   dahil).
-3. Bir iz x = 480 çizgisini **soldan sağa** geçtiği karede **bir kez** sayılıyor. Çizginin sağında
-   doğan izler sayılmıyor.
+1. Her karede TM_CCOEFF_NORMED, eşik 0.8 ve NMS ile parçalar bulunuyor. Eşik, Madde 5'teki taramadan seçildi.
+2. Basit bir izleyici her tespiti bir önceki karedeki en yakın iza bağlıyor.
+3. Bir iz x = 480 çizgisini **soldan sağa** geçtiği karede **bir kez** sayılıyor.
 
-Çıktı videoları (sayaç ekranda, kırmızı çizgi x = 480):
-[outputs/konveyor_kolay_sayim.mp4](outputs/konveyor_kolay_sayim.mp4),
-[outputs/konveyor_zor_sayim.mp4](outputs/konveyor_zor_sayim.mp4)
-
-Sayılan her geçiş, doğru cevap dosyasındaki geçişlerle (kare ±3, y ±20 piksel) eşleştirildi.
-Böylece neyin sayıldığı da biliniyor:
-
-| Video | Sayılan | Doğru cevap | Sayılanların dağılımı |
+| Video | Sayılan | Doğru cevap | Yanlış sayılan tuzak |
 |---|---|---|---|
-| Kolay | **14** | 14 rondela | 14 rondela – birebir doğru |
-| Zor (eşik 0.7) | 22 | 15 rondela (+2 kare pul, 5 somun) | 15 rondela + **2 kare pul + 5 somun** |
+| [Kolay](outputs/konveyor_kolay_sayim.mp4) | **19** | 19 | – |
+| [Zor](outputs/konveyor_zor_sayim.mp4) | **14** | 14 | 0 (4 kare pul ve 3 somun geçiyor) |
 
-Kolay videoda sayım tam doğru. Zor videoda bütün rondelalar sayılıyor ama tuzakların hepsi de
-sayılıyor.
+Yalnız toplamlar değil, her sayım doğru cevaptaki geçişle de eşleştirildi (kare ±3, y ±20 piksel);
+hepsi gerçek bir hedef parçaya denk geliyor. y konumu `*_kare_kutulari.json` dosyasından alındı.
 
 ## Madde 5 – Eşik taraması ve şablon seçimi
 
-| Eşik | Sayılan | Rondela (/15) | Kare pul (/2) | Somun (/5) |
+| Eşik | Sayılan | Hedef (/14) | Kare pul (/4) | Somun (/3) |
 |---|---|---|---|---|
-| 0.50 – 0.70 | 22 | 15 | 2 | 5 |
-| 0.75 | 21 | 15 | 2 | 4 |
-| 0.80 | 20 | 15 | 2 | 3 |
-| **0.85** | 8 | **7** | 0 | 1 |
-| 0.90 | 5 | 5 | 0 | 0 |
+| 0.50 – 0.55 | 21 | 14 | 4 | 3 |
+| 0.60 – 0.70 | 18 | 14 | 4 | 0 |
+| **0.75 – 0.85** | **14** | **14** | **0** | **0** |
+| 0.90 | 10 | 10 | 0 | 0 |
 
 ![](outputs/madde5_esik_analizi.png)
 
-- **Kare pul ve somunlar 0.80'e kadar sayılıyor.** Kare pul 0.85'te tamamen elenirken somun 0.85'te
-  bile bir kez sayılıyor. Somun ancak 0.90'da sıfıra iniyor.
-- **Rondelalar 0.85'te kaçmaya başlıyor:** 15'ten 7'ye düşüyor. Zor videoda gürültü, ışık titremesi,
-  hareket bulanıklığı ve rondela boyutundaki ±%7'lik farklar, gerçek rondelaların skorunu da
-  0.85'in altına itiyor.
-- **Tek bir eşikle doğru sayım bulunamıyor.** Tuzakların elendiği eşikte gerçek parçaların yarısı
-  kayboluyor. Sebebi tuzakların şablona çok benzemesi: üçü de parlak gövdeli, ortası koyu delikli
-  parçalar. 72×72 pencerede en belirgin özellik ortadaki koyu delik ve çevresindeki parlak halka;
-  dış kenarın daire mi kare mi altıgen mi olduğu skora az katkı veriyor.
-- **Çözüm önerileri:**
-  - Şekli ayıran ikinci bir kontrol: dış konturun dairesellik oranı ya da köşe sayısı.
-  - Tuzakların kendi şablonlarıyla da eşleştirme yapıp "en çok hangisine benziyor" diye karar vermek.
-  - Çok ölçekli şablon kullanmak.
+Bunun nedeni, zor videodaki nesnelerin NCC skorlarının ayrı aralıklarda olması:
 
-**Fikstür şablonunu videoda denemek:** `sablon_parca.png` kolay videoda kullanıldığında karelerdeki en
-yüksek NCC ortalama **0.454**. Sahneden kırpılmış rondela şablonuyla bu değer **0.965**. 0.5, 0.6 ve
-0.7 eşiklerinde **hiç parça sayılmıyor**.
+| Nesne | En düşük | Ortalama | En yüksek |
+|---|---|---|---|
+| Hedef parça | 0.874 | 0.935 | 0.980 |
+| Kare pul | 0.701 | 0.706 | 0.714 |
+| Somun | 0.579 | 0.587 | 0.596 |
 
-Şablon eşleştirme, şablonun piksellerini aranan bölgeyle **birebir** karşılaştırır; şu farklara
-toleransı yoktur:
-- **Farklı nesne ve şekil:** fikstür parçası braket, konveyördeki parça rondela.
-- **Ölçek:** 106×76 ile 72×72.
-- **Arka plan:** koyu fikstür cebi ile çıtalı bant.
-- **Aydınlatma, kamera açısı ve sensör gürültüsü.**
+- **Parçalar 0.90'da kaçmaya başlıyor** (14'ten 10'a). Parçalar ±10° dönebildiği için skorları 0.87'ye iniyor.
+- **Kare pullar 0.70 ve altında, somunlar 0.55 ve altında** yanlışlıkla sayılıyor. Kare pul somundan daha
+  yüksek skor alıyor; ikisi de parlak gövdeli ve ortası koyu delikli olduğu için şablona kısmen benziyor.
+- **Güvenli aralık 0.75 – 0.85.**
 
-Bu yüzden şablon, aranacağı sahneden ve aynı çekim koşullarından kırpılmalıdır. Aksi halde doğru
-parça bile düşük skor alır.
+**Fikstür şablonunu videoda denemek:** `sablon_parca.png` kolay videoda kullanıldığında:
+
+| Eşik | 0.5 – 0.75 | 0.8 |
+|---|---|---|
+| Sayılan (/19) | 19 | **0** |
+
+Parça aynı olduğu için düşük eşikte sayım doğru çıkıyor, ama skor en fazla **0.79**; sahneden kırpılan
+şablonla 1.00'e yakın. Madde 4'te kullanılan 0.8 eşiğinde hiçbir parça bulunamıyor. Zor videoda da hedef
+parçaların skoru 0.61 – 0.74'e düşüyor.
+
+**Şablon neden aranacağı sahneden kırpılmalı?** Eşleştirme, dikdörtgen şablonun bütün piksellerini
+kullanır; parçanın çevresi de buna dahildir. Fikstür şablonunun kenarlarında koyu cep halkası ve açık
+gri metal var, konveyörde aynı yerde koyu bant bulunuyor. Parça aynı olsa da bu çevre pikselleri uyuşmuyor
+ve skoru düşürüyor. Sonuçta gürültü, dönme ve ışık değişimi için kalan pay azalıyor. Ölçek, kamera açısı
+ve aydınlatma farkları da aynı etkiyi yapar.

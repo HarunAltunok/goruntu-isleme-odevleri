@@ -4,7 +4,7 @@ import time
 import cv2
 import numpy as np
 import matplotlib.pyplot as plt
-from sablon import oku, cevap_oku, my_ssd, my_ncc, my_ssd_dogrudan
+from sablon import oku, fikstur_cevabi, my_ssd, my_ncc, my_ssd_dogrudan
 
 sablon = oku("resimler/sablon_parca.png")
 h, w = sablon.shape
@@ -15,7 +15,7 @@ def sure(f, tekrar=5):
     t = []
     for _ in range(tekrar):
         b = time.perf_counter(); s = f(); t.append(time.perf_counter() - b)
-    return s, np.median(t) * 1000
+    return s, np.mean(t) * 1000
 
 
 satirlar = []
@@ -49,7 +49,7 @@ satirlar += [
 
 # ------------------------------------------------------------------ fikstur_B, eğimli ışık
 B = oku("resimler/fikstur_B.png")
-cevap = cevap_oku("resimler/fikstur_B_dogru_cevap.json")
+cepler = fikstur_cevabi("B")
 ssd_B, ncc_B = my_ssd(B, sablon), my_ncc(B, sablon)
 
 
@@ -60,8 +60,8 @@ def cep_en_iyisi(harita, c, kucuk_iyi):
 
 satirlar += ["", "fikstur_B (eğimli ışık): her cepteki en iyi skor, cep sütunu soldan (karanlık) sağa (parlak)"]
 for ad, harita, kucuk_iyi in [("SSD", ssd_B, True), ("NCC", ncc_B, False)]:
-    dogru = [cep_en_iyisi(harita, c, kucuk_iyi) for c in cevap["cepler"] if c["durum"] == "dogru"]
-    diger = [cep_en_iyisi(harita, c, kucuk_iyi) for c in cevap["cepler"] if c["durum"] != "dogru"]
+    dogru = [cep_en_iyisi(harita, c, kucuk_iyi) for c in cepler if c["durum"] == "dogru"]
+    diger = [cep_en_iyisi(harita, c, kucuk_iyi) for c in cepler if c["durum"] != "dogru"]
     # Doğru parçaları tek bir eşikle diğerlerinden ayırmak mümkün mü?
     if kucuk_iyi:
         ayrilabilir = max(dogru) < min(diger)
@@ -69,7 +69,7 @@ for ad, harita, kucuk_iyi in [("SSD", ssd_B, True), ("NCC", ncc_B, False)]:
     else:
         ayrilabilir = min(dogru) > max(diger)
         en_kotu_dogru, en_iyi_diger = min(dogru), max(diger)
-    sutun_ort = [np.mean([cep_en_iyisi(harita, c, kucuk_iyi) for c in cevap["cepler"]
+    sutun_ort = [np.mean([cep_en_iyisi(harita, c, kucuk_iyi) for c in cepler
                           if c["durum"] == "dogru" and c["sutun"] == s]) for s in range(6)]
     satirlar.append(f"  {ad}: doğru parçaların sütun ortalaması (sol->sağ): " + ", ".join(f"{v:.3g}" for v in sutun_ort))
     satirlar.append(f"       en kötü doğru parça {en_kotu_dogru:.3g}, en iyi doğru olmayan cep {en_iyi_diger:.3g} -> "
@@ -82,7 +82,7 @@ with open("outputs/madde3_sonuclar.txt", "w") as f:
 
 fig, eksen = plt.subplots(1, 3, figsize=(27, 6.5))
 eksen[0].imshow(B, cmap="gray"); eksen[0].set_title("fikstur_B (soldan sağa eğimli ışık)")
-im = eksen[1].imshow(ssd_B, cmap="jet"); eksen[1].set_title("my_ssd (küçük = iyi): sağdaki parlak parçalar kaybolur")
+im = eksen[1].imshow(ssd_B, cmap="jet"); eksen[1].set_title("my_ssd (küçük = iyi): soldaki karanlık parçalar kaybolur")
 fig.colorbar(im, ax=eksen[1], fraction=0.03)
 im = eksen[2].imshow(ncc_B, cmap="jet", vmin=-0.5, vmax=1); eksen[2].set_title("my_ncc (büyük = iyi): her sütunda aynı tepe")
 fig.colorbar(im, ax=eksen[2], fraction=0.03)
